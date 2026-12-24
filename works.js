@@ -430,7 +430,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 675.0,
   "was": null,
-  "sold": true,
+  "sold": false,
   "categories": [
     "sculptural",
     "large-vessels",
@@ -455,7 +455,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": true,
+  "sold": false,
   "categories": [
     "sculptural",
     "large-vessels",
@@ -509,7 +509,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": true,
+  "sold": false,
   "categories": [
     "large-vessels",
     "sculptural",
@@ -535,7 +535,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": true,
+  "sold": false,
   "categories": [
     "sculptural",
     "large-vessels",
