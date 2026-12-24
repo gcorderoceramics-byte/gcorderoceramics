@@ -10,3 +10,9 @@ The website, in English, French and German. There is nothing to install or build
 - **Colours and layout**: `style.css`.
 
 Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
+
+## The heap of pots on the home page
+
+`jar.js` runs it (physics: `matter.min.js`, Matter.js, MIT licence). It shows the names in `GALLERY` (end of `works.js`) that also have a cut-out in `photos/cutouts/` and an outline in `cutouts.js`. Removing a name from `GALLERY` removes it from the heap; a new photo needs a cut-out made first.
+
+After changing a `.js` or `.css` file, raise the `?v=` number on its link in the pages if visitors must see it at once.
