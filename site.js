@@ -2,13 +2,13 @@ const EMAIL = "Gcorderoceramics@gmail.com";
 const UI = {
   en: {skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
-       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", commissionSubject: "Commission"},
+       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", commissionSubject: "Commission"},
   fr: {skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
-       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", commissionSubject: "Commande"},
+       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", commissionSubject: "Commande"},
   de: {skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
-       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", commissionSubject: "Auftrag"},
+       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", commissionSubject: "Auftrag"},
 };
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -49,7 +49,7 @@ function drawWork() {
     .map(([k, n]) => `<a href="work.html${k ? "?c=" + k : ""}"${k === c ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   $("#intro").innerHTML = c ? `<p>${CATEGORIES[c][lang()][1] || DEFAULT_INTRO[lang()]}</p>` : "";
   const list = WORKS.filter((w) => !c || w.categories.includes(c)).sort((a, b) => a.sold - b.sold);
-  $("#grid").innerHTML = list.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><img src="photos/small/${w.photos[0]}.webp" alt=""${i > 7 ? ' loading="lazy"' : ""}><h2>${esc(tr(w.name))}</h2><span class="price">${priceOf(w)}</span></a></li>`).join("");
+  $("#grid").innerHTML = list.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/small/${p}.webp" alt=""${i > 7 || n ? ' loading="lazy"' : ""}>`).join("")}</span><h2>${esc(tr(w.name))}</h2><span class="price">${priceOf(w)}</span></a></li>`).join("");
 }
 
 function drawPiece() {
@@ -82,6 +82,71 @@ function draw() {
   if ($("#gallery")) drawGallery();
   document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`); });
   if ($("#copy")) $("#copy").textContent = t("copy");
+  if ($("#hold")) $("#hold").textContent = t($("#stage").classList.contains("held") ? "play" : "pause");
+  watch();
+}
+
+// Movement: parts of the page fade in as they arrive on screen and out as they leave.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const FADES = ".kiln > div, .section > h2, .gallery a, .page-head > *, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
+const watcher = new IntersectionObserver((entries) => {
+  let n = 0;
+  entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
+    const c = e.target.classList;
+    if (e.isIntersecting) e.target.style.setProperty("--wait", Math.min(n++, 6) * 0.08 + "s");
+    else { e.target.style.setProperty("--wait", "0s"); c.toggle("above", e.boundingClientRect.top < 0); }
+    c.toggle("in", e.isIntersecting);
+  });
+}, {rootMargin: "-5% 0px -5% 0px"});
+function watch() {
+  if (calm.matches) return;
+  document.querySelectorAll(FADES).forEach((el) => { if (!el.classList.contains("fade")) { el.classList.add("fade"); watcher.observe(el); } });
+}
+// Shows what is on screen at once, for when the whole page is already cross-fading.
+function showNow() {
+  root.classList.add("now");
+  document.querySelectorAll(".fade").forEach((el) => {
+    const b = el.getBoundingClientRect();
+    if (b.top < innerHeight && b.bottom > 0) el.classList.add("in");
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("now")));
+}
+
+// Going from the grid to a piece and back, its photograph travels between the two pages.
+const pieceIn = (url) => new URL(url, location.href).searchParams.get("p");
+const thumb = (slug) => slug && $(`#grid a[href$="p=${CSS.escape(slug)}"] img`);
+addEventListener("pageswap", (e) => {
+  const img = e.viewTransition && e.activation && e.activation.entry.url && thumb(pieceIn(e.activation.entry.url));
+  if (img) img.style.viewTransitionName = "piece";
+});
+addEventListener("pagereveal", async (e) => {
+  document.querySelectorAll("#grid img").forEach((i) => { i.style.viewTransitionName = ""; });
+  if (!e.viewTransition) return;
+  showNow();
+  const from = window.navigation && navigation.activation && navigation.activation.from;
+  const img = from && from.url && thumb(pieceIn(from.url));
+  if (img) {
+    img.style.viewTransitionName = "piece";
+    await e.viewTransition.finished.catch(() => {});
+    img.style.viewTransitionName = "";
+  }
+});
+
+// The photographs at the top of the home page take turns, until the visitor pauses them.
+function startStage() {
+  const stage = $("#stage"), hold = $("#hold");
+  if (!stage || calm.matches) return;
+  const slides = [...stage.children];
+  let now = 0;
+  hold.hidden = false;
+  setInterval(() => {
+    if (stage.classList.contains("held") || document.hidden) return;
+    const next = (now + 1) % slides.length;
+    if (!slides[next].complete || !slides[next].naturalWidth) return;
+    slides[now].classList.remove("on");
+    slides[now = next].classList.add("on");
+  }, 5500);
+  hold.addEventListener("click", () => { hold.textContent = t(stage.classList.toggle("held") ? "play" : "pause"); });
 }
 
 document.addEventListener("click", async (e) => {
@@ -91,8 +156,8 @@ document.addEventListener("click", async (e) => {
     try { localStorage.setItem("lang", button.dataset.set); } catch (err) {}
     const url = new URL(location.href);
     if (url.searchParams.has("lang")) { url.searchParams.set("lang", button.dataset.set); history.replaceState(null, "", url); }
-    draw();
-    $(`[data-set=${button.dataset.set}]`).focus();
+    const change = () => { draw(); showNow(); $(`[data-set=${button.dataset.set}]`).focus({preventScroll: true}); };
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(change); else change();
   }
   if (e.target.id === "copy") {
     try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = t("copied"); }
@@ -100,3 +165,4 @@ document.addEventListener("click", async (e) => {
   }
 });
 draw();
+startStage();

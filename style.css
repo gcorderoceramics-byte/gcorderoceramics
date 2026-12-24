@@ -2,17 +2,18 @@
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
-  --backdrop:#dfe2e4;   /* the grey paper behind the daylight photographs */
-  --slip:#f3f4f4;
-  --black:#000;         /* the logo, and the studio dark */
-  --iron:#4d5355;       /* secondary text */
-  --celadon:#3f6146;
-  --celadon-light:#a9c9ae;
+  --ash:#ebe5d8;        /* page: pale wood-ash glaze */
+  --slip:#f7f4ec;       /* lighter bands */
+  --black:#000;         /* the logo, and the dark of the studio photographs */
+  --tenmoku:#2a1d16;    /* text and dark bands: iron-brown glaze */
+  --clay:#66564a;       /* secondary text */
+  --celadon:#4a5f45;
+  --celadon-light:#cdd8be;
   --gutter:clamp(1.1rem,4vw,4rem);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--backdrop);color:var(--black);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--ash);color:var(--tenmoku);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:"Tenor Sans",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
@@ -46,27 +47,33 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .langs button{font:inherit;color:inherit;background:none;border:0;padding:.45rem .55rem;cursor:pointer;min-width:2.6rem}
 .langs button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
 
-.dark{background:var(--black);color:#fff}
+.dark{background:var(--black);color:var(--slip)}
 
 /* Home */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;padding:0 0 0 var(--gutter);overflow:hidden}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;padding:0 0 0 var(--gutter);overflow:hidden}
 .hero-text{padding:2rem 0 clamp(2.5rem,8vh,6rem);position:relative;z-index:1}
 .hero h1{font-size:clamp(3rem,7.4vw,7rem);line-height:1}
 .hero p{font-size:1.25rem;margin:1.4rem 0 2rem}
-.hero img{width:100%;height:min(86vh,56rem);object-fit:cover;object-position:50% 40%;
+.stage{display:grid;overflow:hidden;height:min(86vh,56rem);position:relative;
   mask-image:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}
 
+.stage img{grid-area:1/1;width:100%;height:min(86vh,56rem);object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.8s ease}
+.stage img.on{opacity:1}
+.hold{position:absolute;right:var(--gutter);bottom:1.25rem;z-index:2;font:inherit;font-size:1rem;color:inherit;background:#000;border:1px solid #8b8174;padding:.4rem .9rem;cursor:pointer}
+.hold:hover{border-color:currentColor}
+
 .button{display:inline-block;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:0;padding:.85rem 1.5rem;background:var(--celadon);color:#fff}
-.button:hover{background:#2f4b35}
-.dark .button{background:#fff;color:#000}
+.button:hover{background:#35472f}
+.dark .button{background:var(--slip);color:var(--tenmoku)}
 .dark .button:hover{background:var(--celadon-light)}
 
 .kilns{display:grid;grid-template-columns:1fr 1fr}
 .kiln{display:flex;flex-direction:column}
+.kiln figure{margin:0;overflow:hidden}
 .kiln img{width:100%;aspect-ratio:1;object-fit:cover}
 .kiln div{padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
 .kiln h2{margin-bottom:1rem}
-.kiln.wood{background:#000;color:#fff}
+.kiln.wood{background:var(--tenmoku);color:var(--slip)}
 
 .section{padding:clamp(3rem,7vw,6rem) var(--gutter)}
 .section>h2{margin-bottom:2rem}
@@ -84,10 +91,12 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 #intro{padding:0 var(--gutter) .75rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15.5rem,44vw),1fr));gap:2.25rem .75rem;padding:0 var(--gutter) 5rem;margin:0;list-style:none}
 .grid a{text-decoration:none;display:block}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#cdd1d3}
+.shot{display:grid;overflow:hidden;background:#dcd4c4}
+.shot img{grid-area:1/1;width:100%;aspect-ratio:1;object-fit:cover}
+.shot img+img{opacity:0}
 .grid h2{font-size:1.15rem;line-height:1.3;margin:.8rem 0 .15rem}
 .grid a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.price{color:var(--iron)}
+.price{color:var(--clay)}
 .price s{margin-right:.5em}
 
 /* One piece */
@@ -98,7 +107,7 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .photos img{width:100%}
 .facts{position:sticky;top:1.5rem}
 .facts h1{font-size:clamp(2rem,3.6vw,3rem)}
-.facts .price{font-size:1.35rem;color:#000;margin:.8rem 0 1.5rem}
+.facts .price{font-size:1.35rem;color:inherit;margin:.8rem 0 1.5rem}
 .facts ul{list-style:none;padding:0;margin:0 0 2rem}
 .facts li{padding:.15rem 0}
 .back{display:inline-block;padding:.5rem var(--gutter)}
@@ -110,7 +119,7 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .cv{padding:0 var(--gutter) 5rem;display:grid;gap:3.5rem}
 .cv section{display:grid;grid-template-columns:minmax(10rem,1fr) 3fr;gap:1.5rem}
 .cv ul{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem}
-.cv li p{margin:.2rem 0 0;color:var(--iron)}
+.cv li p{margin:.2rem 0 0;color:var(--clay)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 var(--gutter) 3.5rem}
 .pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .offers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);padding:1rem var(--gutter) 5rem}
@@ -119,7 +128,8 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .offers .price{margin-bottom:1rem}
 .email{font:400 clamp(1.35rem,4.2vw,3.25rem)/1.2 "Tenor Sans",serif;display:inline-block;margin:1.5rem 0 2rem;overflow-wrap:anywhere}
 
-footer{background:#000;color:#fff;padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between}
+footer.dark{background:var(--tenmoku)}
+footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between}
 
 @media(max-width:860px){
   .top nav{order:3;width:100%}
@@ -130,7 +140,8 @@ footer{background:#000;color:#fff;padding:2.25rem var(--gutter);display:flex;fle
 @media(max-width:640px){
   .hero{grid-template-columns:1fr;padding:0}
   .hero-text{order:2;padding:0 var(--gutter) 3rem;margin-top:-5rem}
-  .hero img{height:62vh;mask-image:linear-gradient(#000 60%,transparent)}
+  .stage{height:62vh;mask-image:linear-gradient(#000 60%,transparent)}
+  .stage img{height:62vh}
   .kilns,.offers{grid-template-columns:1fr}
   .gallery{columns:2}
   .top{gap:.3rem .5rem}
@@ -141,3 +152,42 @@ footer{background:#000;color:#fff;padding:2.25rem var(--gutter);display:flex;fle
   .filters{gap:0 1.2rem}
   .grid{grid-template-columns:1fr 1fr;gap:1.75rem .75rem}
 }
+
+/* Movement. Nothing here runs for visitors who have asked their device for less motion. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+  ::view-transition-group(piece){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  .photos a:first-child img{view-transition-name:piece}
+
+  /* Fades in on arrival, and out again on leaving the screen (site.js adds the classes). */
+  .fade{opacity:0;transform:translateY(2.5rem);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--wait,0s)}
+  .fade.above{transform:translateY(-2.5rem)}
+  .fade.in{opacity:1;transform:none}
+  .now .fade{transition:none}
+
+  .hero-text>*{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both}
+  .hero-text>:nth-child(n+2){animation-delay:.25s}
+  .hero-text>.button{animation-delay:.5s}
+  @keyframes rise{from{opacity:0;transform:translateY(2.5rem)}}
+
+  .stage img{animation:approach 14s ease-in-out infinite alternate}
+  .stage.held img{animation-play-state:paused}
+  @keyframes approach{from{transform:scale(1)}to{transform:scale(1.09)}}
+
+  .shot img{transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .gallery a{overflow:hidden}
+  .gallery img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .button{transition:background-color .3s}
+
+  @supports(animation-timeline:view()){
+    .kiln img{animation:drift linear both;animation-timeline:view()}
+    @keyframes drift{from{transform:scale(1.16) translateY(-6%)}to{transform:scale(1.16) translateY(6%)}}
+  }
+}
+@media(hover:hover){
+  .grid a:hover .shot img+img{opacity:1}
+  .grid a:hover .shot img,.gallery a:hover img{transform:scale(1.05)}
+}
+.grid a:focus-visible .shot img+img{opacity:1}
+@media print{.fade{opacity:1!important;transform:none!important}}
