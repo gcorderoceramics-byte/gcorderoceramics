@@ -106,16 +106,30 @@ function startJar(box, calm, button) {
     // An ordinary hand tremor should not keep the pots awake.
     if (k || Math.hypot(slow.x - since.x, slow.y - since.y) > 0.12) { since = {...slow}; wake(); }
   }
-  function feel() {
-    button.hidden = true;
-    pots.forEach(({body}) => { body.friction = 0.04; body.frictionStatic = 0.1; });   // looser, so tilting makes them slide
-    addEventListener("devicemotion", sense); }
-  if (window.DeviceMotionEvent && !calm.matches) {
-    if (apple && DeviceMotionEvent.requestPermission) {   // iPhone and iPad: only after the visitor taps and agrees
-      const ask = () => DeviceMotionEvent.requestPermission();
-      ask().then((answer) => { if (answer === "granted") feel(); }, () => { button.hidden = false; });
-      button.addEventListener("click", () => ask().then((answer) => { if (answer === "granted") feel(); else button.hidden = true; }, () => {}));
-    } else feel();
+  // On a phone or tablet the button stays in view until the first reading arrives, so nobody is left without a way in.
+  // iPhones and iPads give readings only after the visitor taps and agrees; most others give them straight away.
+  let listening = false, alive = false;
+  const say = (key) => { button.dataset.say = key; button.textContent = t(key); };
+  function reading(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!alive && a && a.x !== null) {
+      alive = true;
+      button.hidden = true;
+      pots.forEach(({body}) => { body.friction = 0.04; body.frictionStatic = 0.1; });   // looser, so tilting makes them slide
+    }
+    sense(e);
+  }
+  function listen() { if (!listening) { listening = true; addEventListener("devicemotion", reading); } }
+  if (navigator.maxTouchPoints > 0 && matchMedia("(any-pointer: coarse)").matches) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      let answer = "granted";
+      try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) answer = await DeviceMotionEvent.requestPermission(); }
+      catch (err) { answer = "denied"; }
+      listen();
+      setTimeout(() => { if (!alive) say("noshake"); }, answer === "granted" ? 1500 : 0);
+    });
+    if (!calm.matches) listen();   // with "reduce motion" on, only a tap on the button starts it
   }
 
   function choose(p) {
