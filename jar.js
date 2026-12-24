@@ -3,7 +3,7 @@
 // Shapes come from cutouts.js, the physics from matter.min.js (Matter.js, MIT licence).
 function startJar(box, calm) {
   const {Engine, Bodies, Body, Composite, Vertices, Query} = Matter;
-  let engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, lastY = scrollY;
+  let engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, frames = 0, lastY = scrollY;
 
   function build() {
     choose(null);
@@ -62,9 +62,9 @@ function startJar(box, calm) {
     engine.gravity.x *= 0.96;
     pots.forEach(show);
     quiet = pots.every(({body: b}) => b.speed < 0.25 && b.angularSpeed < 0.004) ? quiet + 1 : 0;
-    if (quiet < 30) requestAnimationFrame(tick); else running = false;
+    if (quiet < 30 && frames++ < 270) requestAnimationFrame(tick); else running = false;
   }
-  function wake() { quiet = 0; if (!running) { running = true; requestAnimationFrame(tick); } }
+  function wake() { quiet = frames = 0; if (!running) { running = true; requestAnimationFrame(tick); } }
 
   addEventListener("scroll", () => {
     const moved = Math.max(-70, Math.min(70, scrollY - lastY));
