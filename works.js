@@ -102,7 +102,7 @@ const WORKS = [
 {
   "slug": "wood-ash-organic-vessel-2",
   "name": "Wood-ash Organic Vessel",
-  "price": 275.0,
+  "price": 775.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -125,7 +125,7 @@ const WORKS = [
 {
   "slug": "wood-ash-organic-vessel-1",
   "name": "Wood-ash Organic Vessel",
-  "price": 275.0,
+  "price": 775.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -148,7 +148,7 @@ const WORKS = [
 {
   "slug": "wood-ash-organic-vessel",
   "name": "Wood-ash Organic Vessel",
-  "price": 275.0,
+  "price": 775.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -171,7 +171,7 @@ const WORKS = [
 {
   "slug": "dancing-bottle-1",
   "name": "Dancing Bottle",
-  "price": 180.0,
+  "price": 680.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -195,7 +195,7 @@ const WORKS = [
 {
   "slug": "dancing-bottle",
   "name": "Dancing Bottle",
-  "price": 180.0,
+  "price": 680.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -314,7 +314,7 @@ const WORKS = [
 {
   "slug": "large-vessel",
   "name": "Large Vessel",
-  "price": 600.0,
+  "price": 1100.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -405,7 +405,7 @@ const WORKS = [
 {
   "slug": "wood-fired-sake-set",
   "name": "Wood-fired Sake Set",
-  "price": 175.0,
+  "price": 675.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -428,7 +428,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-organic-vessel-3",
   "name": "Cobalt Black Organic Vessel",
-  "price": 675.0,
+  "price": 1175.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -453,7 +453,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-organic-vessel-2",
   "name": "Cobalt Black Organic Vessel",
-  "price": 425.0,
+  "price": 925.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -507,7 +507,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-organic-vessel-1",
   "name": "Cobalt Black Organic Vessel",
-  "price": 425.0,
+  "price": 925.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -533,7 +533,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-organic-vessel",
   "name": "Cobalt Black Organic Vessel",
-  "price": 425.0,
+  "price": 925.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -557,7 +557,7 @@ const WORKS = [
 {
   "slug": "geometric-vessel",
   "name": "Geometric Vessel",
-  "price": 275.0,
+  "price": 775.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -715,7 +715,7 @@ const WORKS = [
 {
   "slug": "large-vessel-with-expressive-brush-stroke",
   "name": "Large Vessel with Expressive Brush Stroke",
-  "price": 1750.0,
+  "price": 2250.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -841,7 +841,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel-2",
   "name": "Small Wood-fired Vessel",
-  "price": 55.0,
+  "price": 555.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -865,7 +865,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel-1",
   "name": "Small Wood-fired Vessel",
-  "price": 55.0,
+  "price": 555.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -889,7 +889,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel",
   "name": "Small Wood-fired Vessel",
-  "price": 50.0,
+  "price": 550.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -938,7 +938,7 @@ const WORKS = [
 {
   "slug": "wood-fired-stoneware-vessel",
   "name": "Wood-fired Stoneware Vessel",
-  "price": 875.0,
+  "price": 1375.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -964,7 +964,7 @@ const WORKS = [
 {
   "slug": "wood-fired-porcelain-vessel",
   "name": "Wood-fired Porcelain Vessel",
-  "price": 475.0,
+  "price": 975.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -989,7 +989,7 @@ const WORKS = [
 {
   "slug": "bulbous-wood-fired-jar",
   "name": "Bulbous Wood-fired Jar",
-  "price": 875.0,
+  "price": 1375.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1015,7 +1015,7 @@ const WORKS = [
 {
   "slug": "cylindrical-wood-fired-jar",
   "name": "Cylindrical Wood-fired Jar",
-  "price": 145.0,
+  "price": 645.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1062,7 +1062,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-and-red-bucket",
   "name": "Cobalt Black and Red Bucket",
-  "price": 150.0,
+  "price": 650.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1087,7 +1087,7 @@ const WORKS = [
 {
   "slug": "cobalt-black-bucket",
   "name": "Cobalt Black Bucket",
-  "price": 150.0,
+  "price": 650.0,
   "was": null,
   "sold": false,
   "categories": [
