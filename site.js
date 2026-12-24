@@ -2,13 +2,13 @@ const EMAIL = "Gcorderoceramics@gmail.com";
 const UI = {
   en: {skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
-       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", commissionSubject: "Commission"},
+       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", commissionSubject: "Commission"},
   fr: {skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
-       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", commissionSubject: "Commande"},
+       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", commissionSubject: "Commande"},
   de: {skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
-       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", commissionSubject: "Auftrag"},
+       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", commissionSubject: "Auftrag"},
 };
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -77,7 +77,7 @@ function startGallery() {
   const box = $("#gallery");
   if (!box || !window.Matter) return;
   box.classList.add("jar");
-  startJar(box, calm);
+  startJar(box, calm, $("#shake"));
 }
 
 const englishTitle = document.title;
@@ -90,6 +90,7 @@ function draw() {
   if ($("#gallery")) drawGallery();
   document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`); });
   if ($("#copy")) $("#copy").textContent = t("copy");
+  if ($("#shake")) $("#shake").textContent = t("shake");
   if ($("#hold")) $("#hold").textContent = t($("#stage").classList.contains("held") ? "play" : "pause");
   watch();
 }

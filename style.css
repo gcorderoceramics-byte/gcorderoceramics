@@ -88,6 +88,9 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .jar a.moving{z-index:1}
 .jar a.chosen{z-index:2;pointer-events:auto;filter:drop-shadow(0 1rem 1.5rem rgb(42 29 22/.3))}
 
+.shake{border:0;font:inherit;font-weight:600;cursor:pointer;margin-bottom:1.5rem}
+.shake[hidden]{display:none}
+
 /* Work */
 .page-head{padding:clamp(2rem,5vw,4rem) var(--gutter) 2rem}
 .page-head p{margin-top:1.2rem;font-size:1.125rem}

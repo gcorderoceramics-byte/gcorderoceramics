@@ -1,12 +1,14 @@
 // The photographs at the foot of the home page: cut-out pots lying in a heap, like marbles in a jar.
-// Scrolling the page shakes the jar. Pointing at a pot (or tapping it) lifts it out, upright and large.
+// Scrolling the page shakes the jar, and so does tilting or shaking the phone it is on. Pointing at a pot (or tapping it) lifts it out, upright and large.
 // Shapes come from cutouts.js, the physics from matter.min.js (Matter.js, MIT licence).
-function startJar(box, calm) {
+function startJar(box, calm, button) {
   const {Engine, Bodies, Body, Composite, Vertices, Query} = Matter;
-  let engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, frames = 0, lastY = scrollY;
+  let engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, frames = 0, tip = 0, lean = {x: 0, y: 1}, lastY = scrollY;
 
   function build() {
     choose(null);
+    tip = 0;
+    lean = {x: 0, y: 1};
     width = box.clientWidth;
     const size = Math.max(105, Math.min(195, width * 0.15));   // side of a square as large as each pot
     engine = Engine.create({positionIterations: 10, velocityIterations: 8});
@@ -46,10 +48,12 @@ function startJar(box, calm) {
   }
 
   function step() {
+    engine.gravity.x = lean.x + tip;
+    engine.gravity.y = lean.y;
     Engine.update(engine, 1000 / 60);
     pots.forEach(({body: b}) => {
-      if (b.position.x < 0 || b.position.x > width || b.position.y > height) {   // never lose one through a wall
-        Body.setPosition(b, {x: Math.min(Math.max(b.position.x, 90), width - 90), y: Math.min(b.position.y, height - 90)});
+      if (b.position.x < 0 || b.position.x > width || b.position.y > height || b.position.y < -height / 2) {   // never lose one through a wall
+        Body.setPosition(b, {x: Math.min(Math.max(b.position.x, 90), width - 90), y: Math.max(90, Math.min(b.position.y, height - 90))});
         Body.setVelocity(b, {x: 0, y: 0});
       }
     });
@@ -59,7 +63,7 @@ function startJar(box, calm) {
 
   function tick() {
     step();
-    engine.gravity.x *= 0.96;
+    tip *= 0.96;
     pots.forEach(show);
     quiet = pots.every(({body: b}) => b.speed < 0.25 && b.angularSpeed < 0.004) ? quiet + 1 : 0;
     if (quiet < 30 && frames++ < 270) requestAnimationFrame(tick); else running = false;
@@ -73,7 +77,7 @@ function startJar(box, calm) {
     if (calm.matches || b.top > innerHeight || b.bottom < 0 || Math.abs(moved) < 1) return;
     if (Math.abs(moved) > 3) choose(null);
     const push = Math.abs(moved), any = () => Math.random() * 2 - 1, cap = (v, m) => Math.max(-m, Math.min(m, v));
-    engine.gravity.x = cap(engine.gravity.x + moved * 0.012, 0.8);   // the jar tips one way going down, the other going up
+    tip = cap(tip + moved * 0.012, 0.8);   // the jar tips one way going down, the other going up
     pots.forEach(({body}) => {
       if (body.isStatic) return;
       Body.setVelocity(body, {x: cap(body.velocity.x + any() * push * 0.06, 11), y: cap(body.velocity.y - Math.random() * push * 0.09, 13)});
@@ -81,6 +85,38 @@ function startJar(box, calm) {
     });
     wake();
   }, {passive: true});
+
+  // The phone's own movement. The sensor reports gravity and shaking together, in units of 9.8 = one g.
+  let slow = null, since = {x: 0, y: 1};
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const flip = apple ? -1 : 1;   // iPhones count the other way round
+  function sense(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!a || a.x === null || a.y === null) return;
+    const turn = ((screen.orientation && screen.orientation.angle) || 0) * Math.PI / 180, c = Math.cos(turn), n = Math.sin(turn);
+    const x = -flip * (a.x * c - a.y * n) / 9.8, y = flip * (a.x * n + a.y * c) / 9.8;
+    slow = slow ? {x: slow.x + (x - slow.x) * 0.12, y: slow.y + (y - slow.y) * 0.12} : {x, y};
+    const jolt = Math.hypot(x - slow.x, y - slow.y), cap = (v) => Math.max(-6, Math.min(6, v));
+    const b = box.getBoundingClientRect();
+    if (b.top > innerHeight || b.bottom < 0) return;
+    // Tilt counts as it is; shaking counts double, so a flick of the wrist is enough.
+    const k = jolt > 0.15 ? 2 : 0;
+    lean = {x: cap(slow.x * 1.6 + (x - slow.x) * k), y: cap(slow.y + (y - slow.y) * k)};
+    if (jolt > 0.8) choose(null);
+    // An ordinary hand tremor should not keep the pots awake.
+    if (k || Math.hypot(slow.x - since.x, slow.y - since.y) > 0.12) { since = {...slow}; wake(); }
+  }
+  function feel() {
+    button.hidden = true;
+    pots.forEach(({body}) => { body.friction = 0.04; body.frictionStatic = 0.1; });   // looser, so tilting makes them slide
+    addEventListener("devicemotion", sense); }
+  if (window.DeviceMotionEvent && !calm.matches) {
+    if (apple && DeviceMotionEvent.requestPermission) {   // iPhone and iPad: only after the visitor taps and agrees
+      const ask = () => DeviceMotionEvent.requestPermission();
+      ask().then((answer) => { if (answer === "granted") feel(); }, () => { button.hidden = false; });
+      button.addEventListener("click", () => ask().then((answer) => { if (answer === "granted") feel(); else button.hidden = true; }, () => {}));
+    } else feel();
+  }
 
   function choose(p) {
     if (p === chosen) return;
