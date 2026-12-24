@@ -244,7 +244,7 @@ const WORKS = [
   "name": "Shino Whale Cup",
   "price": 25.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "gas-fired-pieces"
@@ -268,7 +268,7 @@ const WORKS = [
   "name": "Shino Whale Cup",
   "price": 25.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "gas-fired-pieces"
@@ -338,7 +338,7 @@ const WORKS = [
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "anagama-wood-fired-pieces"
@@ -361,7 +361,7 @@ const WORKS = [
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "anagama-wood-fired-pieces"
@@ -384,7 +384,7 @@ const WORKS = [
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "anagama-wood-fired-pieces"
@@ -430,7 +430,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 675.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "sculptural",
     "large-vessels",
@@ -455,7 +455,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "sculptural",
     "large-vessels",
@@ -482,7 +482,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 100.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "jars",
     "large-vessels",
@@ -509,7 +509,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "sculptural",
@@ -535,7 +535,7 @@ const WORKS = [
   "name": "Cobalt Black Organic Vessel",
   "price": 425.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "sculptural",
     "large-vessels",
@@ -578,7 +578,7 @@ const WORKS = [
   "name": "Shino Vessel with Organic Handle Accents",
   "price": 75.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "small-vessels",
     "gas-fired-pieces"
@@ -601,7 +601,7 @@ const WORKS = [
   "name": "Tall SG20 Jar with Expressive Strokes",
   "price": 175.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "gas-fired-pieces",
@@ -625,7 +625,7 @@ const WORKS = [
   "name": "Wood-fired Jar",
   "price": 480.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "jars",
     "anagama-wood-fired-pieces"
@@ -648,7 +648,7 @@ const WORKS = [
   "name": "Large Shino Bucket",
   "price": 125.0,
   "was": 205.0,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "gas-fired-pieces",
@@ -672,7 +672,7 @@ const WORKS = [
   "name": "Bulbous Shino Vessel",
   "price": 175.0,
   "was": 205.0,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "gas-fired-pieces"
@@ -696,7 +696,7 @@ const WORKS = [
   "name": "Large Shino Jar",
   "price": 205.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [],
   "details": [
     "Stoneware jar in shino glaze",
@@ -742,7 +742,7 @@ const WORKS = [
   "name": "Red Bird Pitcher with Organic Accent",
   "price": 150.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "drinking-wares",
     "pitchers",
@@ -768,7 +768,7 @@ const WORKS = [
   "name": "Shino Jar",
   "price": 175.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "gas-fired-pieces",
     "jars"
@@ -791,7 +791,7 @@ const WORKS = [
   "name": "Shino and Wood-ash Bucket",
   "price": 200.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "gas-fired-pieces",
@@ -818,7 +818,7 @@ const WORKS = [
   "name": "Large Shino and Wood-ash Vessel with Expressive Brushstroke",
   "price": 325.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "large-vessels",
     "gas-fired-pieces"
@@ -1042,7 +1042,7 @@ const WORKS = [
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "gas-fired-pieces",
     "drinking-wares"
@@ -1114,7 +1114,7 @@ const WORKS = [
   "name": "Shino Bucket",
   "price": 125.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "buckets",
     "gas-fired-pieces"
@@ -1139,7 +1139,7 @@ const WORKS = [
   "name": "Shino Bucket",
   "price": 125.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "gas-fired-pieces",
     "buckets"
