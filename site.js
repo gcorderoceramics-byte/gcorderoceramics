@@ -1,13 +1,13 @@
 const EMAIL = "Gcorderoceramics@gmail.com";
 const UI = {
   en: {skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
-       all: "All", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
+       all: "All", none: "No pieces from this group are for sale at the moment.", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
        dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission"},
   fr: {skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
-       all: "Toutes", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
+       all: "Toutes", none: "Aucune pièce de ce groupe n’est en vente pour le moment.", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
        dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande"},
   de: {skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
-       all: "Alle", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
+       all: "Alle", none: "Aus dieser Gruppe steht zurzeit kein Stück zum Verkauf.", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
        dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag"},
 };
 const root = document.documentElement;
@@ -48,8 +48,16 @@ function drawWork() {
   $("#filters").innerHTML = [[null, t("all")], ...used.map((k) => [k, CATEGORIES[k][lang()][0]])]
     .map(([k, n]) => `<a href="work.html${k ? "?c=" + k : ""}"${k === c ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   $("#intro").innerHTML = c ? `<p>${CATEGORIES[c][lang()][1] || DEFAULT_INTRO[lang()]}</p>` : "";
-  const list = WORKS.filter((w) => !c || w.categories.includes(c)).sort((a, b) => a.sold - b.sold);
-  $("#grid").innerHTML = list.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/small/${p}.webp" alt=""${i > 7 || n ? ' loading="lazy"' : ""}>`).join("")}</span><h2>${esc(tr(w.name))}</h2><span class="price">${priceOf(w)}</span></a></li>`).join("");
+  const list = WORKS.filter((w) => !c || w.categories.includes(c));
+  const now = list.filter((w) => !w.sold), sold = list.filter((w) => w.sold);
+  const items = (group, h, eager) => group.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/small/${p}.webp" alt=""${i >= eager || n ? ' loading="lazy"' : ""}>`).join("")}</span><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></a></li>`).join("");
+  $("#grid").innerHTML = items(now, "h2", 8);
+  $("#grid").hidden = !now.length;
+  $("#none").hidden = !!now.length;
+  $("#none").textContent = t("none");
+  // Sold pieces move here by themselves as soon as works.js says "sold": true.
+  $("#previous").hidden = !sold.length;
+  $("#sold").innerHTML = items(sold, "h3", now.length ? 0 : 8);
 }
 
 function drawPiece() {
@@ -97,7 +105,7 @@ function draw() {
 
 // Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".kiln > div, .section > h2, .page-head > *, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
+const FADES = ".kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
 const watcher = new IntersectionObserver((entries) => {
   let n = 0;
   entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
@@ -123,13 +131,13 @@ function showNow() {
 
 // Going from the grid to a piece and back, its photograph travels between the two pages.
 const pieceIn = (url) => new URL(url, location.href).searchParams.get("p");
-const thumb = (slug) => slug && $(`#grid a[href$="p=${CSS.escape(slug)}"] img`);
+const thumb = (slug) => slug && $(`.grid a[href$="p=${CSS.escape(slug)}"] img`);
 addEventListener("pageswap", (e) => {
   const img = e.viewTransition && e.activation && e.activation.entry.url && thumb(pieceIn(e.activation.entry.url));
   if (img) img.style.viewTransitionName = "piece";
 });
 addEventListener("pagereveal", async (e) => {
-  document.querySelectorAll("#grid img").forEach((i) => { i.style.viewTransitionName = ""; });
+  document.querySelectorAll(".grid img").forEach((i) => { i.style.viewTransitionName = ""; });
   if (!e.viewTransition) return;
   showNow();
   const from = window.navigation && navigation.activation && navigation.activation.from;
