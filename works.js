@@ -841,7 +841,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel-2",
   "name": "Small Wood-fired Vessel",
-  "price": 555.0,
+  "price": 155.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -865,7 +865,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel-1",
   "name": "Small Wood-fired Vessel",
-  "price": 555.0,
+  "price": 155.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -889,7 +889,7 @@ const WORKS = [
 {
   "slug": "small-wood-fired-vessel",
   "name": "Small Wood-fired Vessel",
-  "price": 550.0,
+  "price": 150.0,
   "was": null,
   "sold": false,
   "categories": [
