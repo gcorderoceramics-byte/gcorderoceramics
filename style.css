@@ -69,8 +69,8 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 
 .kilns{display:grid;grid-template-columns:1fr 1fr}
 .kiln{display:flex;flex-direction:column}
-.kiln figure{margin:0;overflow:hidden}
-.kiln img{width:100%;aspect-ratio:1;object-fit:cover}
+.kiln figure{margin:0;padding:clamp(2rem,4.5vw,4rem) var(--gutter) 0}
+.kiln img{width:auto;height:auto;max-height:min(62vh,34rem)}   /* the whole photograph, never cropped */
 .kiln div{padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
 .kiln h2{margin-bottom:1rem}
 .kiln.wood{background:var(--tenmoku);color:var(--slip)}
@@ -182,7 +182,7 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
 
   @supports(animation-timeline:view()){
     .kiln img{animation:drift linear both;animation-timeline:view()}
-    @keyframes drift{from{transform:scale(1.16) translateY(-6%)}to{transform:scale(1.16) translateY(6%)}}
+    @keyframes drift{from{transform:translateY(1.25rem)}to{transform:translateY(-1.25rem)}}
   }
 }
 @media(hover:hover){
