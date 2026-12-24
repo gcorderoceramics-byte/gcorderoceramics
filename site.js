@@ -68,8 +68,70 @@ function drawGallery() {
   $("#gallery").innerHTML = GALLERY.map((p) => {
     const w = WORKS.find((x) => x.photos.includes(p));
     const name = w ? tr(w.name) : "Gabriel Cordero Ceramics, " + t("photo");
-    return `<a href="${w ? "piece.html?p=" + w.slug : "photos/" + p + ".webp"}"><img src="photos/small/${p}.webp" alt="${esc(name)}" loading="lazy"></a>`;
+    return `<a href="${w ? "piece.html?p=" + w.slug : "photos/" + p + ".webp"}"><span><img src="photos/small/${p}.webp" alt="${esc(name)}"></span></a>`;
   }).join("");
+  arrangeGallery();
+}
+
+// The gallery is laid out in columns here, so that photographs can trade places while the visitor scrolls.
+let columns = [];
+function arrangeGallery() {
+  const box = $("#gallery"), tiles = [...box.children];
+  box.classList.remove("ready");
+  const n = Math.max(2, Math.min(4, Math.floor(box.clientWidth / 250)));
+  const heights = Array(n).fill(0);
+  columns = Array.from({length: n}, () => []);
+  tiles.forEach((tile) => {
+    const c = heights.indexOf(Math.min(...heights));
+    columns[c].push(tile);
+    heights[c] += shape(tile);
+  });
+  placeGallery();
+  tiles.forEach((tile) => { const img = tile.querySelector("img"); if (!img.complete) img.onload = placeGallery; });
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("ready")));
+}
+const shape = (tile) => { const i = tile.querySelector("img"); return i.naturalWidth ? i.naturalHeight / i.naturalWidth : 4 / 3; };
+function placeGallery() {
+  const box = $("#gallery"), gap = 12, w = (box.clientWidth - gap * (columns.length - 1)) / columns.length;
+  let tallest = 0;
+  columns.forEach((column, c) => {
+    let y = 0;
+    column.forEach((tile) => {
+      tile.style.width = w + "px";
+      tile.style.transform = `translate(${c * (w + gap)}px, ${y}px)`;
+      tile.style.setProperty("--from", c === 0 ? "0%" : c === columns.length - 1 ? "100%" : "50%");
+      tile.dataset.y = y;
+      y += w * shape(tile) + gap;
+    });
+    tallest = Math.max(tallest, y);
+  });
+  box.style.height = tallest + "px";
+}
+// Swaps a few of the photographs that are on screen with ones in other columns.
+function shuffleGallery() {
+  const top = $("#gallery").getBoundingClientRect().top;
+  const seen = columns.flatMap((column, c) => column.map((tile, i) => ({c, i, y: top + +tile.dataset.y})))
+    .filter((s) => s.y > -200 && s.y < innerHeight - 60).sort(() => Math.random() - 0.5);
+  for (let swaps = 0; swaps < 2 && seen.length > 1; swaps++) {
+    const a = seen.pop(), k = seen.findIndex((s) => s.c !== a.c);
+    if (k < 0) break;
+    const b = seen.splice(k, 1)[0];
+    [columns[a.c][a.i], columns[b.c][b.i]] = [columns[b.c][b.i], columns[a.c][a.i]];
+  }
+  placeGallery();
+}
+function startGallery() {
+  if (!$("#gallery")) return;
+  let width = innerWidth, last = scrollY, time = 0;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; arrangeGallery(); } });
+  if (calm.matches) return;
+  addEventListener("scroll", () => {
+    const b = $("#gallery").getBoundingClientRect();
+    if (b.top > innerHeight * 0.6 || b.bottom < innerHeight * 0.3) { last = scrollY; return; }
+    if (Math.abs(scrollY - last) < 220 || performance.now() - time < 700) return;
+    last = scrollY; time = performance.now();
+    shuffleGallery();
+  }, {passive: true});
 }
 
 const englishTitle = document.title;
@@ -88,7 +150,7 @@ function draw() {
 
 // Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".kiln > div, .section > h2, .gallery a, .page-head > *, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
+const FADES = ".kiln > div, .section > h2, .gallery span, .page-head > *, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
 const watcher = new IntersectionObserver((entries) => {
   let n = 0;
   entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
@@ -166,3 +228,4 @@ document.addEventListener("click", async (e) => {
 });
 draw();
 startStage();
+startGallery();

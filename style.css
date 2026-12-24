@@ -70,16 +70,20 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .kilns{display:grid;grid-template-columns:1fr 1fr}
 .kiln{display:flex;flex-direction:column}
 .kiln figure{margin:0;padding:clamp(2rem,4.5vw,4rem) var(--gutter) 0}
-.kiln img{width:auto;height:auto;max-height:min(62vh,34rem)}   /* the whole photograph, never cropped */
+.kiln img{width:auto;height:auto;max-height:min(62vh,34rem);   /* the whole photograph, never cropped */
+  /* soft edges, so the photograph melts into the page */
+  mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/.55) 5%,#000 13%,#000 84%,rgb(0 0 0/.45) 93%,transparent),linear-gradient(transparent,rgb(0 0 0/.45) 5%,#000 13%,#000 87%,rgb(0 0 0/.45) 95%,transparent);mask-composite:intersect}
 .kiln div{padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
 .kiln h2{margin-bottom:1rem}
 .kiln.wood{background:var(--tenmoku);color:var(--slip)}
 
 .section{padding:clamp(3rem,7vw,6rem) var(--gutter)}
 .section>h2{margin-bottom:2rem}
-.gallery{columns:4 15rem;column-gap:.75rem}
-.gallery a{display:block;margin-bottom:.75rem;break-inside:avoid}
+.gallery{position:relative}   /* site.js places the photographs in columns */
+.gallery a{position:absolute;left:0;top:0;display:block}
+.gallery span{display:block;transform-origin:var(--from,50%) 50%}
 .gallery img{width:100%}
+.gallery a:hover,.gallery a:focus-visible{z-index:2}
 
 /* Work */
 .page-head{padding:clamp(2rem,5vw,4rem) var(--gutter) 2rem}
@@ -143,7 +147,6 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
   .stage{height:62vh;mask-image:linear-gradient(#000 60%,transparent)}
   .stage img{height:62vh}
   .kilns,.offers{grid-template-columns:1fr}
-  .gallery{columns:2}
   .top{gap:.3rem .5rem}
   .brand{gap:.55rem;font-size:1.1rem}
   .brand img{width:2.5rem;height:2.5rem}
@@ -176,8 +179,8 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
   @keyframes approach{from{transform:scale(1)}to{transform:scale(1.09)}}
 
   .shot img{transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
-  .gallery a{overflow:hidden}
-  .gallery img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .gallery.ready a{transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+  .gallery a:hover .fade.in,.gallery a:focus-visible .fade.in{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transition-delay:0s}
   .button{transition:background-color .3s}
 
   @supports(animation-timeline:view()){
@@ -187,7 +190,10 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
 }
 @media(hover:hover){
   .grid a:hover .shot img+img{opacity:1}
-  .grid a:hover .shot img,.gallery a:hover img{transform:scale(1.05)}
+  .grid a:hover .shot img{transform:scale(1.05)}
+  .gallery a:hover span,.gallery a:hover .fade.in{transform:scale(1.35);box-shadow:0 1rem 3rem rgb(42 29 22/.45)}
 }
 .grid a:focus-visible .shot img+img{opacity:1}
+.gallery a:focus-visible span,.gallery a:focus-visible .fade.in{transform:scale(1.15)}
+.section{overflow-x:clip}
 @media print{.fade{opacity:1!important;transform:none!important}}
