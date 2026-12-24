@@ -34,7 +34,7 @@ const WORKS = [
   "name": "Stoneware and Wood-ash Bucket",
   "price": 100.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "buckets",
     "large-vessels",
@@ -57,7 +57,7 @@ const WORKS = [
   "name": "Organic Form",
   "price": 160.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "gas-fired-pieces",
     "sculptural"
@@ -80,7 +80,7 @@ const WORKS = [
   "name": "Organic Form",
   "price": 160.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "gas-fired-pieces",
     "sculptural"
