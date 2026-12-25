@@ -67,6 +67,18 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .dark .button{background:var(--slip);color:var(--tenmoku)}
 .dark .button:hover{background:var(--celadon-light)}
 
+.show{background:var(--slip);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2.5rem,6vw,5rem) var(--gutter)}
+.show[hidden]{display:none}
+.whole{white-space:nowrap}
+.show h2{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:1.2rem}
+.show p{margin:0 0 1.2rem;font-size:1.125rem}
+.show .now-on{color:var(--celadon);font-weight:600;margin-bottom:.6rem}
+.flyers{display:grid;position:relative;width:min(100%,28rem);justify-self:center}
+.flyers a{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+.flyers a.on{opacity:1;visibility:visible;transition:opacity 1.4s ease}
+.flyers img{width:100%;box-shadow:0 .8rem 2.2rem rgb(42 29 22/.22)}
+.flyers .hold{position:static;grid-area:2/1;justify-self:end;margin-top:1rem;background:none;color:inherit}
+
 .kilns{display:grid;grid-template-columns:1fr 1fr}
 .kiln{display:flex;flex-direction:column}
 .kiln figure{margin:0;padding:clamp(2rem,4.5vw,4rem) var(--gutter) 0}
@@ -166,7 +178,7 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
   .hero-text{order:2;padding:0 var(--gutter) 3rem;margin-top:-5rem}
   .stage{height:62vh;mask-image:linear-gradient(#000 60%,transparent)}
   .stage img{height:62vh}
-  .kilns,.offers,.steps ol,.notes{grid-template-columns:1fr}
+  .kilns,.offers,.show,.steps ol,.notes{grid-template-columns:1fr}
   .top{gap:.3rem .5rem}
   .brand{gap:.55rem;font-size:1.1rem}
   .brand img{width:2.5rem;height:2.5rem}
@@ -214,4 +226,9 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
 }
 .grid a:focus-visible .shot img+img{opacity:1}
 .section{overflow-x:clip}
+/* Without movement, both flyers are shown side by side. */
+@media(prefers-reduced-motion:reduce){
+  .flyers{grid-template-columns:1fr 1fr;gap:1rem;width:100%}
+  .flyers a,.flyers a.on{grid-area:auto;opacity:1;visibility:visible}
+}
 @media print{.fade{opacity:1!important;transform:none!important}}

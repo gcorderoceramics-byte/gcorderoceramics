@@ -130,13 +130,13 @@ function draw() {
   document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`, t("commissionBody")); });
   if ($("#copy")) $("#copy").textContent = t("copy");
   if ($("#shake")) $("#shake").textContent = t($("#shake").dataset.say || "shake");
-  if ($("#hold")) $("#hold").textContent = t($("#stage").classList.contains("held") ? "play" : "pause");
+  drawHolds();
   watch();
 }
 
 // Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts";
+const FADES = ".show > div, .kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts";
 const watcher = new IntersectionObserver((entries) => {
   let n = 0;
   entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
@@ -180,21 +180,31 @@ addEventListener("pagereveal", async (e) => {
   }
 });
 
-// The photographs at the top of the home page take turns, until the visitor pauses them.
-function startStage() {
-  const stage = $("#stage"), hold = $("#hold");
-  if (!stage || calm.matches) return;
-  const slides = [...stage.children];
+// Pictures that take turns, until the visitor pauses them.
+function takeTurns(box, slides, hold, every) {
+  if (!box || calm.matches) return;
   let now = 0;
   hold.hidden = false;
   setInterval(() => {
-    if (stage.classList.contains("held") || document.hidden) return;
-    const next = (now + 1) % slides.length;
-    if (!slides[next].complete || !slides[next].naturalWidth) return;
+    if (box.classList.contains("held") || document.hidden) return;
+    const next = (now + 1) % slides.length, img = slides[next].querySelector("img") || slides[next];
+    if (!img.complete || !img.naturalWidth) return;
     slides[now].classList.remove("on");
     slides[now = next].classList.add("on");
-  }, 5500);
-  hold.addEventListener("click", () => { hold.textContent = t(stage.classList.toggle("held") ? "play" : "pause"); });
+  }, every);
+  hold.addEventListener("click", () => { box.classList.toggle("held"); drawHolds(); });
+}
+function drawHolds() {
+  [["#stage", "#hold"], ["#flyers", "#flyers .hold"]].forEach(([box, hold]) => { if ($(box)) $(hold).textContent = t($(box).classList.contains("held") ? "play" : "pause"); });
+}
+
+// The exhibition announcement is shown only while the exhibition is open (dates in index.html, Swiss time).
+function announce() {
+  const show = $("#show");
+  if (!show) return;
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+  show.hidden = today < show.dataset.from || today > show.dataset.until;
+  if (!show.hidden) takeTurns($("#flyers"), [...$("#flyers").querySelectorAll("a")], $("#flyers .hold"), 6000);
 }
 
 document.addEventListener("click", async (e) => {
@@ -213,5 +223,6 @@ document.addEventListener("click", async (e) => {
   }
 });
 draw();
-startStage();
+if ($("#stage")) takeTurns($("#stage"), [...$("#stage").children], $("#hold"), 5500);
+announce();
 startGallery();

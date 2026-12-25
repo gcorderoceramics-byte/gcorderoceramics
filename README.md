@@ -18,3 +18,5 @@ Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
 After changing a `.js` or `.css` file, raise the `?v=` number on its link in the pages if visitors must see it at once.
 
 The Work page uses square pictures from `photos/thumbs/`, framed around the whole pot. A new piece without one falls back to `photos/small/`. `sitemap.xml` lists every page for Google; add or remove a piece's lines there when pieces come and go.
+
+The exhibition announcement is the `show` section in `index.html`. It appears and disappears by itself according to `data-from` and `data-until`; for the next exhibition, change the dates, the text and the two flyers.

@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://gcorderoceramics.ch/photos/share.jpg">
 <link rel="icon" href="photos/logo.webp">
 <link rel="preload" href="fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="expect" href="#end" blocking="render">
 <script src="lang.js?v=5"></script>
 </head>
@@ -31,6 +31,21 @@
 <img src="photos/wood-fired-porcelain-vessel-1.webp" alt="">
 </div>
 <button class="hold" id="hold" type="button" hidden></button>
+</section>
+<!-- Shows by itself from data-from until the end of data-until, then disappears. -->
+<section class="show" id="show" data-from="2026-10-30" data-until="2027-01-29" hidden>
+<div>
+<p class="now-on"><span lang="en">On now</span><span lang="fr">En ce moment</span><span lang="de">Aktuell</span></p>
+<h2><span lang="en">Solo exhibition at <span class="whole">Art-Labo</span>, Biel/Bienne</span><span lang="fr">Exposition personnelle à <span class="whole">Art-Labo</span>, Bienne</span><span lang="de">Einzelausstellung im <span class="whole">Art-Labo</span>, Biel/Bienne</span></h2>
+<p lang="en">Until January 29th, 2027</p><p lang="fr">Jusqu’au 29 janvier 2027</p><p lang="de">Bis 29. Januar 2027</p>
+<p>Art-Labo<br>Rue Franche 6<br><span lang="en">Biel/Bienne, Switzerland</span><span lang="fr">Biel/Bienne, Suisse</span><span lang="de">Biel/Bienne, Schweiz</span></p>
+<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Franche+6+Biel%2FBienne"><span lang="en">Find the gallery</span><span lang="fr">Trouver la galerie</span><span lang="de">Weg zur Galerie</span></a>
+</div>
+<div class="flyers" id="flyers">
+<a class="on" href="photos/flyer-art-labo-1.webp"><img src="photos/flyer-art-labo-1.webp" width="834" height="1191" alt="Exhibition flyer: close view of two dark stoneware bottles"></a>
+<a href="photos/flyer-art-labo-2.webp"><img src="photos/flyer-art-labo-2.webp" width="834" height="1191" alt="Exhibition flyer: handle of a stoneware vessel, photographed outdoors"></a>
+<button class="hold" type="button" hidden></button>
+</div>
 </section>
 <div class="kilns">
 <section class="kiln wood dark">
@@ -63,7 +78,7 @@
 <script src="cutouts.js?v=5"></script>
 <script src="matter.min.js"></script>
 <script src="jar.js?v=8"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <span id="end" hidden></span>
 </body>
 </html>
