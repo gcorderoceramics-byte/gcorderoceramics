@@ -74,7 +74,7 @@ function drawPiece() {
 
 function drawGallery() {
   const box = $("#gallery");
-  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" draggable="false"></a>`).join("");
+  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
   [...box.children].forEach((a) => {
     const p = a.dataset.photo, w = WORKS.find((x) => x.photos.includes(p));
     a.href = w ? "piece.html?p=" + w.slug : "photos/" + p + ".webp";

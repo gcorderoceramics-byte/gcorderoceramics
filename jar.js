@@ -10,7 +10,8 @@ function startJar(box, calm, button) {
     tip = 0;
     lean = {x: 0, y: 1};
     width = box.clientWidth;
-    const size = Math.max(105, Math.min(195, width * 0.15));   // side of a square as large as each pot
+    // Side of a square as large as each pot: chosen so the heap stays about as tall however many pots there are.
+    const size = Math.max(74, Math.min(195, Math.sqrt(Math.max(1050, Math.min(1500, width * 1.1 + 900)) * 0.72 * width / box.children.length)));
     engine = Engine.create({positionIterations: 10, velocityIterations: 8});
     let area = 0;
     pots = [...box.children].map((el) => {
