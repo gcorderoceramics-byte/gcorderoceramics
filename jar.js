@@ -1,9 +1,9 @@
 // The photographs at the foot of the home page: cut-out pots lying in a heap, like marbles in a jar.
-// Scrolling the page shakes the jar, and so does tilting or shaking the phone it is on. Pointing at a pot (or tapping it) lifts it out, upright and large.
+// Scrolling the page shakes the jar, and so does tilting or shaking the phone it is on. Clicking or tapping a pot lifts it out, upright and large; a second click opens it.
 // Shapes come from cutouts.js, the physics from matter.min.js (Matter.js, MIT licence).
 function startJar(box, calm, button) {
   const {Engine, Bodies, Body, Composite, Vertices, Query} = Matter;
-  let engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, frames = 0, tip = 0, lean = {x: 0, y: 1}, lastY = scrollY;
+  let liftedAt = 0, engine, pots = [], width = 0, height = 0, chosen = null, running = false, quiet = 0, frames = 0, tip = 0, lean = {x: 0, y: 1}, lastY = scrollY;
 
   function build() {
     choose(null);
@@ -76,7 +76,7 @@ function startJar(box, calm, button) {
     lastY = scrollY;
     const b = box.getBoundingClientRect();
     if (calm.matches || b.top > innerHeight || b.bottom < 0 || Math.abs(moved) < 1) return;
-    if (Math.abs(moved) > 3) choose(null);
+    if (chosen && Math.abs(scrollY - liftedAt) > 60) choose(null);
     const push = Math.abs(moved), any = () => Math.random() * 2 - 1, cap = (v, m) => Math.max(-m, Math.min(m, v));
     tip = cap(tip + moved * 0.012, 0.8);   // the jar tips one way going down, the other going up
     pots.forEach(({body}) => {
@@ -147,6 +147,7 @@ function startJar(box, calm, button) {
       wake();
     }
     if (!p) return;
+    liftedAt = scrollY;
     Body.setStatic(p.body, true);
     p.el.classList.add("chosen", "moving");
     clearTimeout(p.timer);
@@ -168,9 +169,9 @@ function startJar(box, calm, button) {
     const hit = Query.point(pots.map((p) => p.body), point)[0];
     return hit ? pots.find((p) => p.body === hit || p.body === hit.parent) : null;
   }
-  box.addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") choose(under(at(e))); });
-  box.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") choose(null); });
-  // A click on a lifted pot opens it; on a phone the first tap lifts it and the second opens it.
+  box.addEventListener("pointermove", (e) => { box.style.cursor = under(at(e)) ? "pointer" : ""; });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") choose(null); });
+  // The first click lifts a pot, the second opens it. A click beside it puts it back.
   box.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const p = under(at(e));

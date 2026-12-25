@@ -76,8 +76,9 @@ function drawGallery() {
   const box = $("#gallery");
   if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
   [...box.children].forEach((a) => {
-    const p = a.dataset.photo, w = WORKS.find((x) => x.photos.includes(p));
-    a.href = w ? "piece.html?p=" + w.slug : "photos/" + p + ".webp";
+    const p = a.dataset.photo, owners = WORKS.filter((x) => x.photos.includes(p)), sale = owners.filter((x) => !x.sold);
+    const w = sale.find((x) => x.photos[0] === p) || sale[0] || owners[0];
+    a.href = sale.length ? "piece.html?p=" + w.slug : "photos/" + p + ".webp";   // the listing while a piece is for sale, otherwise the photograph
     a.firstChild.alt = w ? tr(w.name) : "Gabriel Cordero Ceramics, " + t("photo");
   });
 }
