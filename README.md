@@ -16,3 +16,5 @@ Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
 `jar.js` runs it (physics: `matter.min.js`, Matter.js, MIT licence). It shows the names in `GALLERY` (end of `works.js`) that also have a cut-out in `photos/cutouts/` and an outline in `cutouts.js`. Removing a name from `GALLERY` removes it from the heap; a new photo needs a cut-out made first.
 
 After changing a `.js` or `.css` file, raise the `?v=` number on its link in the pages if visitors must see it at once.
+
+The Work page uses square pictures from `photos/thumbs/`, framed around the whole pot. A new piece without one falls back to `photos/small/`. `sitemap.xml` lists every page for Google; add or remove a piece's lines there when pieces come and go.

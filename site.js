@@ -50,7 +50,7 @@ function drawWork() {
   $("#intro").innerHTML = c ? `<p>${CATEGORIES[c][lang()][1] || DEFAULT_INTRO[lang()]}</p>` : "";
   const list = WORKS.filter((w) => !c || w.categories.includes(c));
   const now = list.filter((w) => !w.sold), sold = list.filter((w) => w.sold);
-  const items = (group, h, eager) => group.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/small/${p}.webp" alt=""${i >= eager || n ? ' loading="lazy"' : ""}>`).join("")}</span><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></a></li>`).join("");
+  const items = (group, h, eager) => group.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/thumbs/${p}.webp" onerror="this.onerror=null;this.src='photos/small/${p}.webp'" alt="${n ? "" : esc(tr(w.name))}"${i >= eager || n ? ' loading="lazy"' : ""}>`).join("")}</span><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></a></li>`).join("");
   $("#grid").innerHTML = items(now, "h2", 8);
   $("#grid").hidden = !now.length;
   $("#none").hidden = !!now.length;
@@ -88,6 +88,36 @@ function startGallery() {
   startJar(box, calm, $("#shake"));
 }
 
+// What Google and shared links read about the page being shown.
+const SITE = "https://gcorderoceramics.ch/";
+function setHead(selector, tag, set) {
+  let el = document.head.querySelector(selector);
+  if (!el) { el = document.createElement(tag); document.head.append(el); }
+  Object.entries(set).forEach(([k, v]) => el.setAttribute(k, v));
+}
+function drawHead() {
+  const q = new URLSearchParams(location.search), name = location.pathname.split("/").pop().replace("index.html", "");
+  const address = (l) => { const u = new URL(name, SITE); ["p", "c"].forEach((k) => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); if (l) u.searchParams.set("lang", l); return u.href; };
+  setHead('link[rel="canonical"]', "link", {rel: "canonical", href: address(["en", "fr", "de"].includes(q.get("lang")) ? q.get("lang") : "")});
+  ["en", "fr", "de"].forEach((l) => setHead(`link[hreflang="${l}"]`, "link", {rel: "alternate", hreflang: l, href: address(l)}));
+  setHead('link[hreflang="x-default"]', "link", {rel: "alternate", hreflang: "x-default", href: address("")});
+  if (!$("#piece")) return;
+  const w = WORKS.find((x) => x.slug === q.get("p"));
+  if (!w) { setHead('meta[name="robots"]', "meta", {name: "robots", content: "noindex"}); return; }
+  const details = w.details.map(tr).map((d) => d.replace(/[.\s]+$/, "")).join(". ") + ".";
+  const text = `${tr(w.name)}, Gabriel Cordero. ${details}`;
+  setHead('meta[name="description"]', "meta", {name: "description", content: text});
+  setHead('meta[property="og:description"]', "meta", {property: "og:description", content: text});
+  setHead('meta[property="og:title"]', "meta", {property: "og:title", content: document.title});
+  setHead('meta[property="og:image"]', "meta", {property: "og:image", content: SITE + "photos/" + w.photos[0] + ".webp"});
+  setHead('script[type="application/ld+json"]', "script", {type: "application/ld+json"});
+  document.head.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Product", name: tr(w.name), description: details,
+    image: w.photos.map((p) => SITE + "photos/" + p + ".webp"), brand: {"@type": "Brand", name: "Gabriel Cordero Ceramics"},
+    // Sold pieces show no price on the page, so none is given here either.
+    offers: w.sold ? undefined : {"@type": "Offer", url: address(""), priceCurrency: "CHF", price: w.price, availability: "https://schema.org/InStock"}});
+}
+
 const englishTitle = document.title;
 function draw() {
   root.lang = lang();
@@ -96,6 +126,7 @@ function draw() {
   if ($("#grid")) drawWork();
   if ($("#piece")) drawPiece();
   if ($("#gallery")) drawGallery();
+  drawHead();
   document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`, t("commissionBody")); });
   if ($("#copy")) $("#copy").textContent = t("copy");
   if ($("#shake")) $("#shake").textContent = t($("#shake").dataset.say || "shake");
