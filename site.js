@@ -2,13 +2,13 @@ const EMAIL = "Gcorderoceramics@gmail.com";
 const UI = {
   en: {skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", none: "No pieces from this group are for sale at the moment.", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
-       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission"},
+       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission", commissionBody: "Hello Gabriel,\n\nMy idea:\n\nRough size:\n\nDate, if there is one:\n\nBudget, if I have one in mind:\n\nMeeting in person or by video:\n"},
   fr: {skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", none: "Aucune pièce de ce groupe n’est en vente pour le moment.", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
-       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande"},
+       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande", commissionBody: "Bonjour Gabriel,\n\nMon idée :\n\nTaille approximative :\n\nDate souhaitée, le cas échéant :\n\nBudget éventuel :\n\nEntretien en personne ou en visioconférence :\n"},
   de: {skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", none: "Aus dieser Gruppe steht zurzeit kein Stück zum Verkauf.", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
-       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag"},
+       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag", commissionBody: "Guten Tag Gabriel\n\nMeine Idee:\n\nUngefähre Grösse:\n\nWunschtermin, falls vorhanden:\n\nBudget, falls bekannt:\n\nGespräch persönlich oder per Video:\n"},
 };
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -96,7 +96,7 @@ function draw() {
   if ($("#grid")) drawWork();
   if ($("#piece")) drawPiece();
   if ($("#gallery")) drawGallery();
-  document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`); });
+  document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`, t("commissionBody")); });
   if ($("#copy")) $("#copy").textContent = t("copy");
   if ($("#shake")) $("#shake").textContent = t($("#shake").dataset.say || "shake");
   if ($("#hold")) $("#hold").textContent = t($("#stage").classList.contains("held") ? "play" : "pause");
@@ -105,7 +105,7 @@ function draw() {
 
 // Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .photos a:not(:first-child), .facts";
+const FADES = ".kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts";
 const watcher = new IntersectionObserver((entries) => {
   let n = 0;
   entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
