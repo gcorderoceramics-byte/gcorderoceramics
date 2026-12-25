@@ -81,9 +81,9 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 
 .kilns{display:grid;grid-template-columns:1fr 1fr}
 .kiln{display:flex;flex-direction:column}
-.kiln figure{margin:0;padding:clamp(2rem,4.5vw,4rem) var(--gutter) 0}
-.kiln img{width:auto;height:auto;max-height:min(62vh,34rem)}   /* cut out of its backdrop, so there is no edge to see */
-.kiln div{padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
+.kiln figure{margin:0 0 -4rem;display:flex;justify-content:center;overflow-x:clip}
+.kiln img{width:auto;height:auto;max-height:min(100vh,52rem,57vw);flex:none}   /* the backdrop fades out inside the image itself, so there is no edge to see */
+.kiln div{position:relative;padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
 .kiln h2{margin-bottom:1rem}
 .kiln.wood{background:var(--tenmoku);color:var(--slip)}
 
@@ -178,6 +178,8 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
   .hero-text{order:2;padding:0 var(--gutter) 3rem;margin-top:-5rem}
   .stage{height:62vh;mask-image:linear-gradient(#000 60%,transparent)}
   .stage img{height:62vh}
+  .kiln img{max-width:120%;max-height:none}
+  .kiln figure{margin-bottom:-3rem}
   .kilns,.offers,.show,.steps ol,.notes{grid-template-columns:1fr}
   .top{gap:.3rem .5rem}
   .brand{gap:.55rem;font-size:1.1rem}
