@@ -109,7 +109,7 @@ function drawPiece() {
 
 function drawGallery() {
   const box = $("#gallery");
-  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<span class="halo">${glow(p)}</span><a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
+  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
   box.querySelectorAll("a").forEach((a) => {
     const p = a.dataset.photo, owners = WORKS.filter((x) => x.photos.includes(p)), sale = owners.filter((x) => !x.sold);
     const w = sale.find((x) => x.photos[0] === p) || sale[0] || owners[0];

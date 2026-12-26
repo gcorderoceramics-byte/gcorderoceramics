@@ -17,7 +17,7 @@ Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
 
 `jar.js` runs it (physics: `matter.min.js`, Matter.js, MIT licence). It shows the names in `GALLERY` (end of `works.js`) that also have a cut-out in `photos/cutouts/` and an outline in `cutouts.js`. Removing a name from `GALLERY` removes it from the heap; a new photo needs a cut-out made first.
 
-The soft piece of original background behind each cut-out is a small picture in `photos/cutouts/glow/`, placed by `glows.js`. Its last number is 1 for a pot photographed on black: that pot stands on the dark wall of the Work page.
+The soft piece of original background behind each cut-out on the shelves (not in the heap) is a small picture in `photos/cutouts/glow/`, placed by `glows.js`. Its last number is 1 for a pot photographed on black: that pot stands on the dark wall of the Work page.
 
 After changing a `.js` or `.css` file, raise the `?v=` number on its link in the pages if visitors must see it at once.
 
