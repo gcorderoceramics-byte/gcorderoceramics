@@ -1,19 +1,20 @@
 const EMAIL = "Gcorderoceramics@gmail.com";
+const NEWSLETTER = "https://buttondown.com/api/emails/embed-subscribe/Gcorderoceramics";   // the list is kept by Buttondown
 const UI = {
   en: {portfolio: "Portfolio", open: "Menu", close: "Close", buy: "How to buy", buying: "Write to me about the piece and we arrange payment and delivery together by email. I ship anywhere in the world, and shipping is invoiced separately.", more: "Other pieces", place: "Based in La Chaux-de-Fonds, working in Suisse romande and New York City",
        skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", none: "No pieces from this group are for sale at the moment.", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
-       news: "News from the studio", newsText: "New pieces, firings and exhibitions, sent to you by email. You can leave the list at any time.", yourEmail: "Your email address", join: "Sign up", joinHow: "Your email app opens with the message ready. Press send and I will add you to the list.", joinSubject: "Please add me to your email list", joinBody: "Hello Gabriel,\n\nPlease send me news about your work and exhibitions at this address:\n",
+       news: "News from the studio", newsText: "New pieces, firings and exhibitions, sent to you by email. You can leave the list at any time.", yourEmail: "Your email address", join: "Sign up", joinHow: "Buttondown, the service that sends my emails, opens in a new tab. You then receive an email to confirm.",
        dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission", commissionBody: "Hello Gabriel,\n\nMy idea:\n\nRough size:\n\nDate, if there is one:\n\nBudget, if I have one in mind:\n\nMeeting in person or by video:\n"},
   fr: {portfolio: "Portfolio", open: "Menu", close: "Fermer", buy: "Comment acheter", buying: "Écrivez-moi au sujet de la pièce et nous conviendrons ensemble, par e-mail, du paiement et de la livraison. J’expédie dans le monde entier ; l’expédition fait l’objet d’une facture séparée.", more: "Autres pièces", place: "Basé à La Chaux-de-Fonds, actif en Suisse romande et à New York",
        skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", none: "Aucune pièce de ce groupe n’est en vente pour le moment.", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
-       news: "Des nouvelles de l’atelier", newsText: "Nouvelles pièces, cuissons et expositions, envoyées par e-mail. Vous pouvez quitter la liste à tout moment.", yourEmail: "Votre adresse e-mail", join: "S’inscrire", joinHow: "Votre messagerie s’ouvre avec le message déjà écrit. Envoyez-le et je vous ajouterai à la liste.", joinSubject: "Inscription à votre liste d’envoi", joinBody: "Bonjour Gabriel,\n\nMerci de m’envoyer des nouvelles de votre travail et de vos expositions à cette adresse :\n",
+       news: "Des nouvelles de l’atelier", newsText: "Nouvelles pièces, cuissons et expositions, envoyées par e-mail. Vous pouvez quitter la liste à tout moment.", yourEmail: "Votre adresse e-mail", join: "S’inscrire", joinHow: "Buttondown, le service qui envoie mes e-mails, s’ouvre dans un nouvel onglet. Vous recevrez ensuite un e-mail à confirmer.",
        dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande", commissionBody: "Bonjour Gabriel,\n\nMon idée :\n\nTaille approximative :\n\nDate souhaitée, le cas échéant :\n\nBudget éventuel :\n\nEntretien en personne ou en visioconférence :\n"},
   de: {portfolio: "Portfolio", open: "Menü", close: "Zu", buy: "So kaufen Sie", buying: "Schreiben Sie mir zu diesem Stück; Zahlung und Lieferung vereinbaren wir gemeinsam per E-Mail. Ich versende weltweit, der Versand wird separat verrechnet.", more: "Weitere Stücke", place: "Zuhause in La Chaux-de-Fonds, tätig in der Westschweiz und in New York",
        skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", none: "Aus dieser Gruppe steht zurzeit kein Stück zum Verkauf.", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
-       news: "Neues aus dem Atelier", newsText: "Neue Stücke, Brände und Ausstellungen, per E-Mail an Sie. Sie können sich jederzeit abmelden.", yourEmail: "Ihre E-Mail-Adresse", join: "Anmelden", joinHow: "Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Senden Sie sie ab, und ich nehme Sie in die Liste auf.", joinSubject: "Anmeldung zu Ihrer E-Mail-Liste", joinBody: "Guten Tag Gabriel\n\nBitte senden Sie mir Neuigkeiten zu Ihrer Arbeit und Ihren Ausstellungen an diese Adresse:\n",
+       news: "Neues aus dem Atelier", newsText: "Neue Stücke, Brände und Ausstellungen, per E-Mail an Sie. Sie können sich jederzeit abmelden.", yourEmail: "Ihre E-Mail-Adresse", join: "Anmelden", joinHow: "Buttondown, der Dienst, der meine E-Mails versendet, öffnet sich in einem neuen Tab. Danach erhalten Sie eine E-Mail zur Bestätigung.",
        dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag", commissionBody: "Guten Tag Gabriel\n\nMeine Idee:\n\nUngefähre Grösse:\n\nWunschtermin, falls vorhanden:\n\nBudget, falls bekannt:\n\nGespräch persönlich oder per Video:\n"},
 };
 const root = document.documentElement;
@@ -50,8 +51,8 @@ function drawFrame() {
     <div class="langs" role="group" aria-label="${t("language")}">${[["en", "English"], ["fr", "Français"], ["de", "Deutsch"]].map(([l, n]) => `<button type="button" data-set="${l}" aria-label="${n}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("")}</div>
     <button class="menu" type="button" aria-controls="nav" aria-expanded="${open}">${t(open ? "close" : "open")}</button>`;
   const typed = $("#join-email") ? $("#join-email").value : "";
-  $("#foot").innerHTML = `<form id="join" class="join"><div><h2>${t("news")}</h2><p>${t("newsText")}</p></div>
-    <div><label for="join-email">${t("yourEmail")}</label><div class="field"><input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="join-how"><button class="button" type="submit">${t("join")}</button></div><p id="join-how">${t("joinHow")}</p></div></form>
+  $("#foot").innerHTML = `<form id="join" class="join" action="${NEWSLETTER}" method="post" target="_blank"><div><h2>${t("news")}</h2><p>${t("newsText")}</p></div>
+    <div><label for="join-email">${t("yourEmail")}</label><div class="field"><input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="join-how"><input type="hidden" name="embed" value="1"><button class="button" type="submit">${t("join")}</button></div><p id="join-how">${t("joinHow")}</p></div></form>
     <div><p>${t("place")}</p><a class="big" href="mailto:${EMAIL}">${EMAIL}</a></div><nav aria-label="Gabriel Cordero Ceramics">${links}</nav>`;
   $("#join-email").value = typed;
 }
@@ -224,13 +225,6 @@ function announce() {
   const show = $("#show");
   if (show && !show.hidden) takeTurns($("#flyers"), [...$("#flyers").querySelectorAll("a")], $("#flyers .hold"), 6000);
 }
-
-// Signing up for news: the visitor's own email app sends the request, so no address passes through anyone else.
-document.addEventListener("submit", (e) => {
-  if (e.target.id !== "join") return;
-  e.preventDefault();
-  location.href = mail(t("joinSubject"), t("joinBody") + $("#join-email").value.trim() + "\n");
-});
 
 // The menu goes out of the way going down the page and returns going up.
 let before = 0;
