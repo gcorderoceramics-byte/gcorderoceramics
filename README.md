@@ -26,3 +26,5 @@ The Work page uses square pictures from `photos/thumbs/`, framed around the whol
 The exhibition announcement is the `show` section in `index.html`. It appears and disappears by itself according to `data-from` and `data-until`; for the next exhibition, change the dates, the text and the two flyers.
 
 The three "About" pages are `about.html` (biography), `portfolio.html` and `statement.html`. Portfolio pictures are in `photos/portfolio/` (large) and `photos/portfolio/small/`; in the page, `--r` is each picture's width divided by its height. To add a work, copy an `<li>` block. In the biography, `data-until` and `data-from` switch a sentence on a date.
+
+**Sign-up form**: at the foot of every page, in `site.js` (`join`). It opens the visitor's email app with a request to join the list; nothing is stored on the site. Never put the email list itself in this repository, which is public.

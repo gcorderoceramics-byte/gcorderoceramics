@@ -72,6 +72,16 @@ main>#piece,main>.previous{padding-bottom:0!important}
 footer{background:var(--iron);color:var(--white);padding:clamp(2.5rem,5vw,4.5rem) var(--gutter);display:grid;grid-template-columns:1fr auto;gap:2rem 4rem;align-items:end}
 footer .big{font-size:clamp(1.5rem,3.6vw,3.25rem);letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}
 footer p{margin:0 0 .6rem}
+.join{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem clamp(1.5rem,5vw,5rem);align-items:start;margin-bottom:clamp(3rem,7vw,6.5rem)}
+.join h2{margin:0 0 .6rem}
+.join p{margin:0;max-width:34rem}
+.join label{display:block;font-weight:600;margin-bottom:.6rem}
+.join .field{display:flex;flex-wrap:wrap;gap:.6rem}
+.join input{flex:1 1 14rem;min-width:0;font:inherit;color:var(--iron);background:var(--wall);border:0;border-radius:var(--pebble);padding:1rem 1.5rem}
+.join .button{background:#fff;color:var(--iron)}
+.join .button:hover{background:#d9d3cc}
+.join input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#join-how{margin-top:.8rem;font-size:.95rem;color:#c9c2bc}
 footer nav{display:grid;gap:.15rem;justify-items:end}
 footer nav a{text-decoration:none;padding:.3rem 0}
 
@@ -281,7 +291,7 @@ body.glazed .top.open:not(.along){background:var(--glaze)}
   .shelf .tag{width:9.7rem}
   .kiln img{max-width:120%;max-height:none}
   .kiln figure{margin-bottom:-3rem}
-  .kilns,.offers,.steps ol,.notes,footer{grid-template-columns:1fr}
+  .kilns,.offers,.steps ol,.notes,.join,footer{grid-template-columns:1fr}
   .offers{gap:2.5rem}
   footer nav{justify-items:start}
   .photos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
