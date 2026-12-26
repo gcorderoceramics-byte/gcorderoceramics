@@ -118,7 +118,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#bbbdac",
   "name": "Wood-ash Organic Vessel",
-  "price": 775.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -144,7 +144,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#c2bbab",
   "name": "Wood-ash Organic Vessel",
-  "price": 775.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -170,7 +170,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#bbbdac",
   "name": "Wood-ash Organic Vessel",
-  "price": 775.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -196,7 +196,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#a7c0c5",
   "name": "Dancing Bottle",
-  "price": 680.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -223,7 +223,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#d0b89a",
   "name": "Dancing Bottle",
-  "price": 680.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -354,7 +354,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#bfbcab",
   "name": "Large Vessel",
-  "price": 1100.0,
+  "price": 950.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -454,7 +454,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#d2b88e",
   "name": "Wood-fired Sake Set",
-  "price": 675.0,
+  "price": 280.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -479,7 +479,7 @@ const WORKS = [
   "tall": 20.4,
   "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
-  "price": 1175.0,
+  "price": 750.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -506,7 +506,7 @@ const WORKS = [
   "tall": 21.9,
   "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
-  "price": 925.0,
+  "price": 650.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -564,7 +564,7 @@ const WORKS = [
   "tall": 19.9,
   "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
-  "price": 925.0,
+  "price": 650.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -592,7 +592,7 @@ const WORKS = [
   "tall": 18.9,
   "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
-  "price": 925.0,
+  "price": 650.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -619,7 +619,7 @@ const WORKS = [
   "estimated": true,
   "glaze": "#bebcab",
   "name": "Geometric Vessel",
-  "price": 775.0,
+  "price": 480.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -791,7 +791,7 @@ const WORKS = [
   "tall": 47.8,
   "glaze": "#3b3218",
   "name": "Large Vessel with Expressive Brush Stroke",
-  "price": 2250.0,
+  "price": 1800.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -927,7 +927,7 @@ const WORKS = [
   "tall": 8.7,
   "glaze": "#3d3029",
   "name": "Small Wood-fired Vessel",
-  "price": 155.0,
+  "price": 140.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -953,7 +953,7 @@ const WORKS = [
   "tall": 11.9,
   "glaze": "#422e23",
   "name": "Small Wood-fired Vessel",
-  "price": 155.0,
+  "price": 180.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -979,7 +979,7 @@ const WORKS = [
   "tall": 12.3,
   "glaze": "#3e2f2b",
   "name": "Small Wood-fired Vessel",
-  "price": 150.0,
+  "price": 180.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1032,7 +1032,7 @@ const WORKS = [
   "tall": 30.1,
   "glaze": "#393127",
   "name": "Wood-fired Stoneware Vessel",
-  "price": 1375.0,
+  "price": 950.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1060,7 +1060,7 @@ const WORKS = [
   "tall": 27.0,
   "glaze": "#472c1b",
   "name": "Wood-fired Porcelain Vessel",
-  "price": 975.0,
+  "price": 950.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1087,7 +1087,7 @@ const WORKS = [
   "tall": 19.0,
   "glaze": "#3c3113",
   "name": "Bulbous Wood-fired Jar",
-  "price": 1375.0,
+  "price": 850.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1115,7 +1115,7 @@ const WORKS = [
   "tall": 15.0,
   "glaze": "#4c2a16",
   "name": "Cylindrical Wood-fired Jar",
-  "price": 645.0,
+  "price": 380.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1167,7 +1167,7 @@ const WORKS = [
   "tall": 21.2,
   "glaze": "#4e2918",
   "name": "Cobalt Black and Red Bucket",
-  "price": 650.0,
+  "price": 350.0,
   "was": null,
   "sold": false,
   "categories": [
@@ -1194,7 +1194,7 @@ const WORKS = [
   "tall": 18.9,
   "glaze": "#2b3247",
   "name": "Cobalt Black Bucket",
-  "price": 650.0,
+  "price": 350.0,
   "was": null,
   "sold": false,
   "categories": [
