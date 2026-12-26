@@ -61,7 +61,12 @@ main>#piece,main>.previous{padding-bottom:0!important}
 .related .shelf{padding-bottom:0!important}
 
 /* Header and footer */
-.top{display:flex;align-items:center;gap:.6rem 2rem;padding:1.25rem var(--gutter);position:relative;z-index:4}
+.top{display:flex;align-items:center;gap:.6rem 2rem;padding:1.25rem var(--gutter);position:sticky;top:0;z-index:6}
+/* Further down the page the menu steps aside, and comes back as soon as the visitor scrolls up. */
+.top::before{content:"";position:absolute;z-index:-1;inset:0 0 -2.6rem;pointer-events:none;opacity:0;background:var(--wall);-webkit-mask:linear-gradient(#000 calc(100% - 4.2rem),rgb(0 0 0/.7) calc(100% - 2.8rem),rgb(0 0 0/.25) calc(100% - 1.2rem),transparent);mask:linear-gradient(#000 calc(100% - 4.2rem),rgb(0 0 0/.7) calc(100% - 2.8rem),rgb(0 0 0/.25) calc(100% - 1.2rem),transparent)}
+.top.along,body.glazed .top.along{color:var(--iron)}
+.top.along::before{opacity:1}
+.top.aside:not(.open):not(:focus-within){translate:0 -130%}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:600;font-size:1.1rem;letter-spacing:-.01em;margin-right:auto}
 .brand img{width:2.75rem;height:2.75rem;border-radius:50%}
 .top nav{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem}
@@ -172,7 +177,8 @@ footer nav a{text-decoration:none;padding:.3rem 0}
 
 /* One piece: the wall takes the colour of its glaze */
 body.glazed .top{color:var(--on)}
-body.glazed .top.open{background:var(--glaze)}
+body.glazed .top.open:not(.along){background:var(--glaze)}
+.top.open.along::before{bottom:-5rem}
 .plinth{background:var(--glaze);color:var(--on)}
 .plinth{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(19rem,1fr);gap:0 clamp(1.5rem,5vw,5rem);padding:5.3rem var(--gutter) calc(var(--melt)*.85);margin-top:-5.3rem;align-items:end;position:relative;overflow:clip}
 .plinth figure{margin:0;display:flex;justify-content:center;padding-top:1rem}
@@ -221,7 +227,9 @@ body.glazed .top.open{background:var(--glaze)}
 .folio>h2{margin-bottom:2rem}
 .folio>h3{font-size:1.4rem;margin:2.5rem 0 1rem}
 .folio>h2+h3{margin-top:0}
-.works{--tall:19rem;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2.75rem 1.5rem}
+.works{--tall:19rem;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(3rem,6vw,6rem) clamp(1.5rem,5vw,5rem)}
+.works li{position:relative}
+.works:not(.bare) li:nth-child(even){top:clamp(0rem,3.4vw,3.2rem)}
 .works li{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--tall));max-width:calc(var(--r)*var(--tall)*1.45)}
 .works.bare{gap:1.25rem}
 .views{display:flex;gap:1rem}
@@ -266,7 +274,7 @@ body.glazed .top.open{background:var(--glaze)}
   .menu{display:block;font:inherit;font-weight:600;color:inherit;border:0;border-radius:var(--pebble);background:rgb(128 118 110/.24);padding:.55rem 1.1rem;cursor:pointer}
   .top nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:.5rem 0 1rem}
   .top.open nav{display:flex}
-  .top nav a{font-size:1.9rem;letter-spacing:-.02em;padding:.45rem 0}
+  .top nav a{align-self:flex-start;font-size:1.9rem;letter-spacing:-.02em;padding:.45rem 0}
   .split,.plinth,.hands,.contact,.show,.buying{grid-template-columns:1fr}
   .hands{padding-right:var(--gutter)}
   .hands div{padding-inline:0}
@@ -320,6 +328,8 @@ body.glazed .top.open{background:var(--glaze)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.shelf a:hover .pot,.lineup a:hover .pot{animation:rock 1.5s cubic-bezier(.35,0,.4,1)}}
 @media(prefers-reduced-motion:no-preference){
   .top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.reasons a::after,footer a::after{transition:clip-path .45s cubic-bezier(.3,.7,.2,1)}
+  .top{transition:translate .5s cubic-bezier(.3,.7,.2,1)}
+  .top::before{transition:opacity .4s}
   .button,.menu,.hold{transition:border-radius .5s ease,background-color .3s}
   .button:hover,.menu:hover,.hold:hover{border-radius:1.7rem 2.3rem 1.8rem 2.2rem/2.2rem 1.7rem 2.2rem 1.7rem}
   /* The outline of the large photographs shifts slowly while they pass, as clay does under the hands. */

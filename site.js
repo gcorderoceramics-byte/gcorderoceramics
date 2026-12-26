@@ -218,6 +218,16 @@ function announce() {
   if (show && !show.hidden) takeTurns($("#flyers"), [...$("#flyers").querySelectorAll("a")], $("#flyers .hold"), 6000);
 }
 
+// The menu goes out of the way going down the page and returns going up.
+let before = 0;
+addEventListener("scroll", () => {
+  const y = Math.max(0, scrollY), top = $("#top");
+  if (Math.abs(y - before) < 6 && y > 90) return;
+  top.classList.toggle("along", y > 90);
+  top.classList.toggle("aside", y > 220 && y > before);
+  before = y;
+}, {passive: true});
+
 document.addEventListener("click", async (e) => {
   const menu = e.target.closest(".menu");
   if (menu) { $("#top").classList.toggle("open"); drawFrame(); $(".menu").focus(); }
