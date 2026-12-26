@@ -1,41 +1,7 @@
 // French and German for everything that comes from works.js.
+// The names of the pieces are not translated: they stay in English in every language.
 // The left side is the English text, in lower case. A text with no entry here is shown in English.
 const TRANSLATIONS = {
-  // Names
-  "bulbous shino vessel": ["Vase bombé en shino", "Bauchiges Shino-Gefäss"],
-  "bulbous wood-fired jar": ["Jarre bombée cuite au bois", "Bauchiges Deckelgefäss aus dem Holzbrand"],
-  "cobalt black bucket": ["Seau noir cobalt", "Kobaltschwarzer Eimer"],
-  "cobalt black organic vessel": ["Vase organique noir cobalt", "Kobaltschwarzes organisches Gefäss"],
-  "cobalt black whale cup": ["Tasse baleine noir cobalt", "Kobaltschwarze Waltasse"],
-  "cobalt black and red bucket": ["Seau noir cobalt et rouge", "Eimer in Kobaltschwarz und Rot"],
-  "cylindrical wood-fired jar": ["Jarre cylindrique cuite au bois", "Zylindrisches Deckelgefäss aus dem Holzbrand"],
-  "dancing bottle": ["Bouteille dansante", "Tanzende Flasche"],
-  "dancing jar": ["Jarre dansante", "Tanzendes Deckelgefäss"],
-  "geometric vessel": ["Vase géométrique", "Geometrisches Gefäss"],
-  "large shino bucket": ["Grand seau en shino", "Grosser Shino-Eimer"],
-  "large shino jar": ["Grande jarre en shino", "Grosses Shino-Deckelgefäss"],
-  "large shino and wood-ash vessel with expressive brushstroke": ["Grand vase en shino et cendre de bois au coup de pinceau expressif", "Grosses Gefäss in Shino und Holzasche mit expressivem Pinselstrich"],
-  "large vessel": ["Grand vase", "Grosses Gefäss"],
-  "large vessel with expressive brush stroke": ["Grand vase au coup de pinceau expressif", "Grosses Gefäss mit expressivem Pinselstrich"],
-  "organic form": ["Forme organique", "Organische Form"],
-  "red bird pitcher with organic accent": ["Pichet oiseau rouge à l’accent organique", "Roter Vogelkrug mit organischem Akzent"],
-  "shino bucket": ["Seau en shino", "Shino-Eimer"],
-  "shino jar": ["Jarre en shino", "Shino-Deckelgefäss"],
-  "shino vessel with organic handle accents": ["Vase en shino aux anses organiques", "Shino-Gefäss mit organischen Henkelakzenten"],
-  "shino whale cup": ["Tasse baleine en shino", "Shino-Waltasse"],
-  "shino and wood-ash bucket": ["Seau en shino et cendre de bois", "Eimer in Shino und Holzasche"],
-  "shino and wood-ash vessel": ["Vase en shino et cendre de bois", "Gefäss in Shino und Holzasche"],
-  "small wood-fired vessel": ["Petit vase cuit au bois", "Kleines Gefäss aus dem Holzbrand"],
-  "stoneware and wood-ash bucket": ["Seau en grès et cendre de bois", "Eimer aus Steinzeug mit Holzasche"],
-  "tall sg20 jar with expressive strokes": ["Haute jarre SG20 aux traits expressifs", "Hohes SG20-Deckelgefäss mit expressiven Strichen"],
-  "wood-ash organic vessel": ["Vase organique à la cendre de bois", "Organisches Gefäss mit Holzasche"],
-  "wood-ash whale cup": ["Tasse baleine à la cendre de bois", "Waltasse mit Holzasche"],
-  "wood-fired jar": ["Jarre cuite au bois", "Deckelgefäss aus dem Holzbrand"],
-  "wood-fired porcelain vessel": ["Vase en porcelaine cuit au bois", "Porzellangefäss aus dem Holzbrand"],
-  "wood-fired sake set": ["Service à saké cuit au bois", "Sake-Set aus dem Holzbrand"],
-  "wood-fired stoneware vessel": ["Vase en grès cuit au bois", "Steinzeuggefäss aus dem Holzbrand"],
-  "wood-fired whale cup": ["Tasse baleine cuite au bois", "Waltasse aus dem Holzbrand"],
-
   // Materials
   "stoneware form in cobalt-black glaze": ["Forme en grès, émail noir cobalt", "Steinzeugform mit kobaltschwarzer Glasur"],
   "stoneware form in cobalt-black exterior and red interior glaze": ["Forme en grès, émail noir cobalt à l’extérieur et rouge à l’intérieur", "Steinzeugform, aussen kobaltschwarz und innen rot glasiert"],
@@ -88,9 +54,9 @@ const TRANSLATIONS = {
   "this pitcher is a food safe, dishwasher safe and water-tight vessel.": ["Ce pichet convient aux aliments et au lave-vaisselle, et il est étanche.", "Dieser Krug ist lebensmittelecht, spülmaschinenfest und wasserdicht."],
   "\"stoneware jar in natural ash glaze\" is non-toxic and not water-tight": ["« Jarre en grès, émail naturel de cendre » est non toxique et n’est pas étanche.", "«Deckelgefäss aus Steinzeug mit natürlicher Ascheglasur» ist ungiftig und nicht wasserdicht."],
   "\"stoneware jar in natural ash glaze\" is a food safe, water-tight vessel. hand-wash only and not recommended for cooking.": ["« Jarre en grès, émail naturel de cendre » convient aux aliments et est étanche. Lavage à la main uniquement ; déconseillé pour la cuisson.", "«Deckelgefäss aus Steinzeug mit natürlicher Ascheglasur» ist lebensmittelecht und wasserdicht. Nur von Hand abwaschen; zum Kochen nicht empfohlen."],
-  "\"cylindrical wood-fired jar\" is a food safe, water-tight vessel. hand-wash recommended": ["« Jarre cylindrique cuite au bois » convient aux aliments et est étanche. Lavage à la main recommandé.", "«Zylindrisches Deckelgefäss aus dem Holzbrand» ist lebensmittelecht und wasserdicht. Handwäsche empfohlen."],
-  "\"shino bucket\" is non-toxic and water-tight": ["« Seau en shino » est non toxique et étanche.", "«Shino-Eimer» ist ungiftig und wasserdicht."],
-  "\"shino bucket\" is non-toxic and not water-tight": ["« Seau en shino » est non toxique et n’est pas étanche.", "«Shino-Eimer» ist ungiftig und nicht wasserdicht."],
+  "\"cylindrical wood-fired jar\" is a food safe, water-tight vessel. hand-wash recommended": ["« Cylindrical Wood-fired Jar » convient aux aliments et est étanche. Lavage à la main recommandé.", "«Cylindrical Wood-fired Jar» ist lebensmittelecht und wasserdicht. Handwäsche empfohlen."],
+  "\"shino bucket\" is non-toxic and water-tight": ["« Shino Bucket » est non toxique et étanche.", "«Shino Bucket» ist ungiftig und wasserdicht."],
+  "\"shino bucket\" is non-toxic and not water-tight": ["« Shino Bucket » est non toxique et n’est pas étanche.", "«Shino Bucket» ist ungiftig und nicht wasserdicht."],
 };
 
 // Categories: [name, introduction] in each language. A category with no piece in works.js is not shown.

@@ -53,7 +53,7 @@ function drawFrame() {
 // Behind it lies a little of the photograph's own background, fading out softly.
 const glow = (p) => GLOWS[p] ? `<img class="glow" src="photos/cutouts/glow/${p}.webp" alt="" draggable="false" style="left:${GLOWS[p][0]}%;top:${GLOWS[p][1]}%;width:${GLOWS[p][2]}%;height:${GLOWS[p][3]}%">` : "";
 const pot = (w, folder, alt, lazy) => `<span class="pot" style="--tall:${w.tall || 18};--up:${GLOWS[w.photos[0]] ? -GLOWS[w.photos[0]][1] / 100 : 0}">${glow(w.photos[0])}<img class="body" src="photos/cutouts/${folder}${w.photos[0]}.webp" onerror="this.onerror=null;this.src='photos/small/${w.photos[0]}.webp'" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}></span>`;
-const onShelf = (list, h, eager) => list.map((w, i) => `<li><a href="piece.html?p=${w.slug}">${pot(w, "", tr(w.name), i >= eager)}<span class="tag"><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></span></a></li>`).join("");
+const onShelf = (list, h, eager) => list.map((w, i) => `<li><a href="piece.html?p=${w.slug}">${pot(w, "", w.name, i >= eager)}<span class="tag"><${h}>${esc(w.name)}</${h}><span class="price">${priceOf(w)}</span></span></a></li>`).join("");
 
 // One shelf for pots photographed on a light background, then one on a dark wall for those photographed on black.
 const isDark = (w) => !!(GLOWS[w.photos[0]] || [])[4];
@@ -64,7 +64,7 @@ const walls = (list, h, eager) => [false, true].map((dark) => {
 
 function drawEntrance() {
   const list = LINEUP.map((slug) => WORKS.find((w) => w.slug === slug)).filter(Boolean);
-  const one = (w, extra) => `<a class="${extra ? "extra" : ""}" href="piece.html?p=${w.slug}">${pot(w, "large/", tr(w.name))}</a>`;
+  const one = (w, extra) => `<a class="${extra ? "extra" : ""}" href="piece.html?p=${w.slug}">${pot(w, "large/", w.name)}</a>`;
   $("#lineup").innerHTML = `<div>${list.slice(0, 2).map((w, i) => one(w, !i)).join("")}</div>${one(list[2])}<div>${list.slice(3).map((w, i) => one(w, i > 0)).join("")}</div>`;
 }
 
@@ -90,7 +90,7 @@ function drawWork() {
 function drawPiece() {
   const w = WORKS.find((x) => x.slug === query().get("p"));
   if (!w) { $("#piece").innerHTML = `<div class="page-head"><h1>${t("missing")}</h1><p><a href="work.html">${t("back")}</a></p></div>`; return; }
-  const name = tr(w.name);
+  const name = w.name;
   document.title = `${name} | Gabriel Cordero Ceramics`;
   const link = SITE + "piece.html?p=" + w.slug, glaze = w.glaze || "#d3d2cc";
   const light = parseInt(glaze.slice(1, 3), 16) * 0.3 + parseInt(glaze.slice(3, 5), 16) * 0.59 + parseInt(glaze.slice(5, 7), 16) * 0.11 > 128;
@@ -114,7 +114,7 @@ function drawGallery() {
     const p = a.dataset.photo, owners = WORKS.filter((x) => x.photos.includes(p)), sale = owners.filter((x) => !x.sold);
     const w = sale.find((x) => x.photos[0] === p) || sale[0] || owners[0];
     a.href = sale.length ? "piece.html?p=" + w.slug : "photos/" + p + ".webp";   // the listing while a piece is for sale, otherwise the photograph
-    a.firstChild.alt = w ? tr(w.name) : "Gabriel Cordero Ceramics, " + t("photo");
+    a.firstChild.alt = w ? w.name : "Gabriel Cordero Ceramics, " + t("photo");
   });
 }
 function startGallery() {
@@ -141,14 +141,14 @@ function drawHead() {
   const w = WORKS.find((x) => x.slug === q.get("p"));
   if (!w) { setHead('meta[name="robots"]', "meta", {name: "robots", content: "noindex"}); return; }
   const details = w.details.map(tr).map((d) => d.replace(/[.\s]+$/, "")).join(". ") + ".";
-  const text = `${tr(w.name)}, Gabriel Cordero. ${details}`;
+  const text = `${w.name}, Gabriel Cordero. ${details}`;
   setHead('meta[name="description"]', "meta", {name: "description", content: text});
   setHead('meta[property="og:description"]', "meta", {property: "og:description", content: text});
   setHead('meta[property="og:title"]', "meta", {property: "og:title", content: document.title});
   setHead('meta[property="og:image"]', "meta", {property: "og:image", content: SITE + "photos/" + w.photos[0] + ".webp"});
   setHead('script[type="application/ld+json"]', "script", {type: "application/ld+json"});
   document.head.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify({
-    "@context": "https://schema.org", "@type": "Product", name: tr(w.name), description: details,
+    "@context": "https://schema.org", "@type": "Product", name: w.name, description: details,
     image: w.photos.map((p) => SITE + "photos/" + p + ".webp"), brand: {"@type": "Brand", name: "Gabriel Cordero Ceramics"},
     // Sold pieces show no price on the page, so none is given here either.
     offers: w.sold ? undefined : {"@type": "Offer", url: address(""), priceCurrency: "CHF", price: w.price, availability: "https://schema.org/InStock"}});
