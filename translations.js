@@ -67,7 +67,7 @@ const TRANSLATIONS = {
 
   // Firing
   "firing: cone 10 gas reduction": ["Cuisson : gaz, réduction, cône 10", "Brand: Gas, Reduktion, Kegel 10"],
-  "firing: cone 6-7 anagama": ["Cuisson : anagama, cône 6-7", "Brand: Anagama, Kegel 6-7"],
+  "firing: cone 6 anagama": ["Cuisson : anagama, cône 6", "Brand: Anagama, Kegel 6"],
   "firing: anagama wood-fire": ["Cuisson : au bois, anagama", "Brand: Holzbrand, Anagama"],
   "firing: anagama wood-fire cone 10 reduction": ["Cuisson : au bois, anagama, réduction, cône 10", "Brand: Holzbrand, Anagama, Reduktion, Kegel 10"],
   "firing: wood-fire anagama reduction, cone 10": ["Cuisson : au bois, anagama, réduction, cône 10", "Brand: Holzbrand, Anagama, Reduktion, Kegel 10"],

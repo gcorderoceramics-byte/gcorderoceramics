@@ -387,7 +387,7 @@ const WORKS = [
   ],
   "details": [
     "Stoneware form in wood-ash Glaze",
-    "Firing: Cone 6-7 Anagama",
+    "Firing: Cone 6 Anagama",
     "Dimensions: 12.5cm x 8cm x 7cm",
     "2025",
     "food safe, dishwasher safe, microwave safe, and water-tight vessel."
@@ -412,7 +412,7 @@ const WORKS = [
   ],
   "details": [
     "Stoneware form in wood-ash Glaze",
-    "Firing: Cone 6-7 Anagama",
+    "Firing: Cone 6 Anagama",
     "Dimensions: 12.5cm x 8cm x 7cm",
     "2025",
     "food safe, dishwasher safe, microwave safe, and water-tight vessel."
@@ -437,7 +437,7 @@ const WORKS = [
   ],
   "details": [
     "Stoneware form in wood-ash Glaze",
-    "Firing: Cone 6-7 Anagama",
+    "Firing: Cone 6 Anagama",
     "Dimensions: 12.5cm x 8cm x 7cm",
     "2025",
     "food safe, dishwasher safe, microwave safe, and water-tight vessel."
@@ -1152,7 +1152,7 @@ const WORKS = [
   ],
   "details": [
     "Stoneware form in wood-ash Glaze",
-    "Firing: Cone 6-7 Anagama",
+    "Firing: Cone 6 Anagama",
     "2025",
     "food safe, dishwasher safe, microwave safe, and water-tight vessel."
   ],
