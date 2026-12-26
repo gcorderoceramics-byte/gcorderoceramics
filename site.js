@@ -60,7 +60,11 @@ function drawFrame() {
 // A pot at its true size beside the others. A new piece without a cut-out falls back to its ordinary photograph.
 // Behind it lies a little of the photograph's own background, fading out softly.
 const glow = (p) => GLOWS[p] ? `<img class="glow" src="photos/cutouts/glow/${p}.webp" alt="" draggable="false" style="left:${GLOWS[p][0]}%;top:${GLOWS[p][1]}%;width:${GLOWS[p][2]}%;height:${GLOWS[p][3]}%">` : "";
-const pot = (w, folder, alt, lazy) => `<span class="pot" style="--tall:${w.tall || 18};--up:${GLOWS[w.photos[0]] ? -GLOWS[w.photos[0]][1] / 100 : 0}">${glow(w.photos[0])}<img class="body" src="photos/cutouts/${folder}${w.photos[0]}.webp" onerror="this.onerror=null;this.src='photos/small/${w.photos[0]}.webp'" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}></span>`;
+const pot = (w, folder, alt, lazy) => `<span class="pot" style="--tall:${w.tall || 18};--up:${GLOWS[w.photos[0]] ? -GLOWS[w.photos[0]][1] / 100 : 0}">${glow(w.photos[0])}<img class="body" src="photos/cutouts/${folder}${w.photos[0]}.webp" data-spare="photos/small/${w.photos[0]}.webp" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}></span>`;
+document.addEventListener("error", (e) => {
+  const spare = e.target.dataset && e.target.dataset.spare;
+  if (spare) { delete e.target.dataset.spare; e.target.src = spare; }
+}, true);
 const onShelf = (list, h, eager) => list.map((w, i) => `<li><a href="piece.html?p=${w.slug}">${pot(w, "", w.name, i >= eager)}<span class="tag"><${h}>${esc(w.name)}</${h}><span class="price">${priceOf(w)}</span></span></a></li>`).join("");
 
 // One shelf for pots photographed on a light background, then one on a dark wall for those photographed on black.
@@ -79,7 +83,7 @@ function drawEntrance() {
 const FILTERS = ["anagama-wood-fired-pieces", "gas-fired-pieces", "drinking-wares", "jars", "small-vessels", "large-vessels", "sculptural"];
 function drawWork() {
   const chosen = query().get("c");
-  const c = CATEGORIES[chosen] ? chosen : null;
+  const c = Object.hasOwn(CATEGORIES, chosen) ? chosen : null;
   const used = FILTERS.filter((k) => WORKS.some((w) => w.categories.includes(k)));
   $("#filters").innerHTML = [[null, t("all")], ...used.map((k) => [k, CATEGORIES[k][lang()][0]])]
     .map(([k, n]) => `<a href="work.html${k ? "?c=" + k : ""}"${k === c ? ' aria-current="page"' : ""}>${n}</a>`).join("");
