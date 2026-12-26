@@ -59,7 +59,7 @@ const onShelf = (list, h, eager) => list.map((w, i) => `<li><a href="piece.html?
 const isDark = (w) => !!(GLOWS[w.photos[0]] || [])[4];
 const walls = (list, h, eager) => [false, true].map((dark) => {
   const some = list.filter((w) => isDark(w) === dark);
-  return some.length ? `<ul class="shelf${dark ? " night" : ""}">${onShelf(some, h, eager)}</ul>` : "";
+  return some.length ? `<ul class="shelf${dark ? " night melt" : ""}">${onShelf(some, h, eager)}</ul>` : "";
 }).join("");
 
 function drawEntrance() {
@@ -102,9 +102,9 @@ function drawPiece() {
   $("#piece").innerHTML = `<div class="plinth"><figure>${pot(w, "large/", name)}</figure>
     <div class="facts"><a class="back" href="work.html">${t("back")}</a><h1>${esc(name)}</h1><p class="price">${priceOf(w)}</p><ul>${w.details.map((d) => `<li>${esc(tr(d))}</li>`).join("")}</ul>
     ${w.sold ? `<a class="button" href="commissions.html">${t("similar")}</a>` : `<a class="button" href="${esc(mail(t("subject") + name, t("body") + name + "\n" + link + "\n"))}">${t("ask")}</a>`}</div></div>
-    <div class="photos">${w.photos.map((p, i) => `<a href="photos/${p}.webp"><img src="photos/${p}.webp" alt="${esc(name)}, ${t("photo")} ${i + 1}" loading="lazy"></a>`).join("")}</div>
+    <div class="photos melt">${w.photos.map((p, i) => `<a href="photos/${p}.webp"><img src="photos/${p}.webp" alt="${esc(name)}, ${t("photo")} ${i + 1}" loading="lazy"></a>`).join("")}</div>
     ${w.sold ? "" : `<section class="buying"><h2>${t("buy")}</h2><p>${t("buying")}</p></section>`}
-    <section class="related${isDark(w) ? " night" : ""}"><h2>${t("more")}</h2>${walls(more, "h3", 0)}</section>`;
+    <section class="related${isDark(w) ? " night melt" : ""}"><h2>${t("more")}</h2>${walls(more, "h3", 0)}</section>`;
 }
 
 function drawGallery() {

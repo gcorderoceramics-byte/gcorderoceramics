@@ -6,6 +6,16 @@
   --iron:#1d1512;       /* text, buttons and the anagama band: iron-black glaze */
   --quiet:#5a534e;      /* secondary text */
   --red:#9a3413;        /* iron red, for what is on now */
+  --melt:clamp(7rem,13vw,13rem);   /* how far one wall fades into the next */
+  /* Outlines of the photographs: slightly uneven, like the rim of a thrown pot. Made by script. */
+  --rim1:polygon(100% 50%,100% 56.7%,99.9% 60.9%,99.7% 64.3%,99.4% 67.4%,98.9% 70.2%,98.4% 72.8%,97.7% 75.2%,96.9% 77.4%,96% 79.5%,95% 81.4%,93.9% 83.2%,92.8% 84.9%,91.5% 86.4%,90.2% 87.8%,88.9% 89.2%,87.4% 90.4%,85.9% 91.6%,84.3% 92.6%,82.7% 93.6%,81% 94.5%,79.2% 95.3%,77.4% 96.1%,75.5% 96.8%,73.5% 97.4%,71.4% 98%,69.2% 98.5%,66.8% 98.9%,64.3% 99.3%,61.5% 99.6%,58.4% 99.8%,54.8% 99.9%,48.8% 100%,42.8% 100%,39.2% 99.9%,36.1% 99.7%,33.3% 99.4%,30.8% 99.1%,28.4% 98.6%,26.2% 98.1%,24.2% 97.4%,22.2% 96.7%,20.4% 95.8%,18.7% 94.9%,17% 93.9%,15.5% 92.8%,14.1% 91.7%,12.8% 90.4%,11.5% 89.1%,10.4% 87.6%,9.3% 86.1%,8.3% 84.6%,7.3% 82.9%,6.4% 81.2%,5.6% 79.4%,4.9% 77.5%,4.2% 75.5%,3.5% 73.4%,2.9% 71.1%,2.4% 68.7%,1.9% 66.2%,1.4% 63.3%,1% 60.1%,0.7% 56.3%,0.4% 50%,0.2% 43.7%,0.1% 39.7%,0% 36.4%,0% 33.3%,0.1% 30.4%,0.3% 27.7%,0.5% 25.2%,0.9% 22.8%,1.4% 20.5%,2% 18.3%,2.7% 16.2%,3.6% 14.2%,4.5% 12.4%,5.6% 10.6%,6.8% 9%,8.2% 7.5%,9.6% 6.2%,11.2% 5%,12.9% 3.9%,14.7% 2.9%,16.6% 2.1%,18.7% 1.5%,20.8% 0.9%,23% 0.5%,25.4% 0.2%,27.8% 0.1%,30.4% 0%,33.1% 0%,36% 0.2%,39.2% 0.4%,42.9% 0.7%,48.8% 1.1%,54.6% 1.5%,58.1% 2%,61% 2.5%,63.6% 3%,65.9% 3.6%,68.1% 4.2%,70.1% 4.9%,72% 5.6%,73.8% 6.2%,75.6% 7%,77.3% 7.7%,78.9% 8.5%,80.5% 9.3%,82.1% 10.2%,83.6% 11.1%,85.1% 12.1%,86.6% 13.2%,88% 14.3%,89.3% 15.6%,90.7% 16.9%,91.9% 18.4%,93.1% 20%,94.3% 21.7%,95.3% 23.6%,96.3% 25.6%,97.1% 27.9%,97.9% 30.3%,98.5% 33%,99.1% 35.9%,99.5% 39.3%,99.8% 43.4%);
+  --rim2:polygon(99.9% 51.5%,100% 57.2%,99.9% 61%,99.7% 64.3%,99.4% 67.3%,98.9% 70%,98.3% 72.6%,97.6% 74.9%,96.7% 77.1%,95.7% 79.2%,94.6% 81.1%,93.5% 82.9%,92.2% 84.5%,90.9% 86%,89.5% 87.5%,88% 88.8%,86.5% 90%,84.9% 91.1%,83.3% 92.1%,81.6% 93.1%,79.9% 94%,78.1% 94.8%,76.2% 95.6%,74.3% 96.3%,72.4% 96.9%,70.3% 97.5%,68.1% 98%,65.9% 98.4%,63.5% 98.8%,60.9% 99.2%,58.1% 99.4%,54.8% 99.6%,49.9% 99.8%,44.9% 99.9%,41.6% 100%,38.7% 100%,35.9% 100%,33.4% 99.9%,30.9% 99.7%,28.5% 99.5%,26.2% 99.2%,24% 98.9%,21.8% 98.5%,19.6% 97.9%,17.6% 97.3%,15.6% 96.5%,13.6% 95.6%,11.8% 94.6%,10% 93.4%,8.3% 92.1%,6.8% 90.6%,5.4% 88.9%,4.2% 87.1%,3.1% 85.2%,2.2% 83%,1.4% 80.8%,0.8% 78.3%,0.4% 75.8%,0.1% 73.1%,0% 70.3%,0% 67.4%,0.1% 64.2%,0.4% 60.9%,0.7% 57.1%,1.1% 51.5%,1.6% 46.1%,2.2% 42.5%,2.8% 39.5%,3.4% 36.8%,4.1% 34.3%,4.8% 31.9%,5.5% 29.8%,6.3% 27.7%,7.1% 25.7%,8% 23.8%,8.8% 22%,9.8% 20.3%,10.8% 18.6%,11.8% 17%,13% 15.5%,14.2% 14%,15.4% 12.6%,16.8% 11.2%,18.2% 10%,19.7% 8.8%,21.3% 7.7%,23% 6.6%,24.8% 5.6%,26.7% 4.7%,28.7% 3.9%,30.8% 3.1%,33.1% 2.4%,35.6% 1.8%,38.2% 1.2%,41.2% 0.8%,44.7% 0.4%,49.9% 0.2%,55.1% 0%,58.7% 0%,61.8% 0.1%,64.6% 0.3%,67.2% 0.6%,69.7% 1.1%,72% 1.7%,74.2% 2.4%,76.3% 3.2%,78.2% 4.2%,80% 5.3%,81.7% 6.5%,83.3% 7.7%,84.7% 9.1%,86.1% 10.5%,87.4% 12%,88.7% 13.6%,89.8% 15.3%,90.9% 17%,92% 18.7%,93% 20.5%,93.9% 22.4%,94.8% 24.4%,95.7% 26.5%,96.5% 28.7%,97.2% 31%,97.9% 33.4%,98.5% 36.1%,99% 39%,99.4% 42.2%,99.7% 45.9%);
+  --rim3:polygon(99.1% 48.4%,98.8% 55%,98.4% 58.6%,98% 61.6%,97.6% 64.2%,97.2% 66.5%,96.7% 68.7%,96.2% 70.8%,95.7% 72.7%,95.2% 74.6%,94.7% 76.4%,94.1% 78.2%,93.5% 79.9%,92.8% 81.5%,92.1% 83.2%,91.3% 84.7%,90.4% 86.3%,89.4% 87.8%,88.4% 89.2%,87.2% 90.6%,85.9% 92%,84.4% 93.2%,82.8% 94.4%,81.1% 95.5%,79.2% 96.5%,77.1% 97.3%,74.8% 98.1%,72.2% 98.7%,69.4% 99.3%,66.3% 99.6%,62.7% 99.9%,58.4% 100%,50.6% 100%,42.9% 99.8%,38.6% 99.6%,35% 99.2%,32% 98.6%,29.3% 98%,26.8% 97.3%,24.6% 96.5%,22.6% 95.6%,20.7% 94.6%,19% 93.5%,17.4% 92.4%,15.9% 91.2%,14.6% 90%,13.3% 88.7%,12.2% 87.4%,11.1% 86%,10% 84.6%,9.1% 83.2%,8.2% 81.7%,7.3% 80.2%,6.5% 78.6%,5.7% 77%,4.9% 75.2%,4.2% 73.4%,3.5% 71.5%,2.9% 69.4%,2.3% 67.2%,1.8% 64.8%,1.3% 62.1%,0.9% 59%,0.5% 55.2%,0.3% 48.4%,0.1% 41.5%,0% 37.6%,0% 34.3%,0.1% 31.4%,0.3% 28.8%,0.6% 26.3%,1.1% 24.1%,1.6% 22%,2.3% 20%,3% 18.1%,3.9% 16.4%,4.9% 14.8%,6% 13.3%,7.1% 11.9%,8.4% 10.7%,9.8% 9.5%,11.2% 8.4%,12.7% 7.4%,14.4% 6.5%,16.1% 5.7%,17.8% 4.9%,19.7% 4.3%,21.6% 3.6%,23.7% 3.1%,25.8% 2.6%,28.1% 2.1%,30.5% 1.7%,33.2% 1.3%,36.1% 1%,39.4% 0.7%,43.4% 0.5%,50.6% 0.3%,57.8% 0.1%,62% 0%,65.4% 0%,68.5% 0%,71.3% 0.1%,74% 0.3%,76.4% 0.6%,78.8% 1%,81% 1.4%,83.1% 2%,85.1% 2.7%,86.9% 3.5%,88.7% 4.4%,90.3% 5.4%,91.8% 6.5%,93.2% 7.8%,94.4% 9.2%,95.6% 10.7%,96.6% 12.3%,97.4% 14%,98.1% 15.8%,98.7% 17.8%,99.2% 19.8%,99.6% 22%,99.8% 24.2%,100% 26.6%,100% 29.1%,100% 31.8%,99.8% 34.7%,99.7% 37.9%,99.4% 41.7%);
+  --rim4:polygon(100% 49%,99.9% 54.3%,99.8% 57.8%,99.6% 60.7%,99.3% 63.4%,98.9% 65.8%,98.5% 68.1%,98% 70.3%,97.5% 72.4%,96.9% 74.4%,96.2% 76.3%,95.5% 78.2%,94.6% 80%,93.8% 81.7%,92.8% 83.4%,91.7% 85%,90.6% 86.6%,89.3% 88.1%,88% 89.5%,86.5% 90.9%,84.9% 92.2%,83.2% 93.4%,81.4% 94.5%,79.4% 95.6%,77.3% 96.5%,75.1% 97.4%,72.6% 98.1%,70% 98.7%,67.1% 99.2%,64% 99.6%,60.5% 99.9%,56.4% 100%,49.9% 100%,43.6% 99.9%,39.5% 99.6%,36.1% 99.2%,33% 98.7%,30.2% 98%,27.7% 97.3%,25.3% 96.4%,23.2% 95.4%,21.2% 94.4%,19.4% 93.2%,17.7% 92%,16.1% 90.7%,14.7% 89.3%,13.4% 87.9%,12.2% 86.4%,11.1% 84.9%,10.1% 83.4%,9.1% 81.8%,8.2% 80.1%,7.4% 78.5%,6.7% 76.8%,6% 75%,5.3% 73.2%,4.6% 71.3%,4% 69.4%,3.5% 67.3%,2.9% 65.2%,2.4% 62.9%,1.9% 60.3%,1.5% 57.5%,1.1% 54.2%,0.8% 49%,0.5% 43.7%,0.2% 40.2%,0.1% 37.2%,0% 34.4%,0% 31.8%,0.1% 29.3%,0.3% 26.9%,0.6% 24.6%,1% 22.5%,1.6% 20.4%,2.2% 18.3%,3% 16.4%,3.9% 14.6%,5% 12.9%,6.2% 11.2%,7.5% 9.7%,9% 8.3%,10.5% 7%,12.2% 5.8%,14.1% 4.7%,16% 3.8%,18.1% 2.9%,20.3% 2.2%,22.6% 1.6%,25.1% 1%,27.7% 0.6%,30.4% 0.3%,33.3% 0.1%,36.4% 0%,39.8% 0%,43.8% 0.1%,49.9% 0.2%,56% 0.4%,59.9% 0.7%,63.2% 1.1%,66.1% 1.6%,68.8% 2.1%,71.3% 2.7%,73.6% 3.3%,75.8% 4%,77.9% 4.8%,79.9% 5.7%,81.7% 6.6%,83.5% 7.6%,85.2% 8.6%,86.8% 9.7%,88.3% 10.9%,89.7% 12.2%,91% 13.6%,92.2% 15%,93.4% 16.5%,94.4% 18.1%,95.4% 19.8%,96.2% 21.6%,97% 23.5%,97.7% 25.4%,98.3% 27.5%,98.8% 29.7%,99.2% 32%,99.5% 34.5%,99.8% 37.2%,99.9% 40.1%,100% 43.6%);
+  --rim5:polygon(100% 49.9%,100% 63.8%,99.9% 68.6%,99.8% 72.2%,99.6% 75.2%,99.3% 77.7%,99% 79.9%,98.6% 81.8%,98.1% 83.6%,97.6% 85.2%,97% 86.7%,96.3% 88%,95.6% 89.3%,94.8% 90.4%,94% 91.5%,93.1% 92.4%,92.2% 93.3%,91.2% 94.1%,90.1% 94.9%,88.9% 95.6%,87.7% 96.2%,86.4% 96.8%,85% 97.3%,83.5% 97.8%,81.9% 98.3%,80.1% 98.6%,78.2% 99%,76.1% 99.3%,73.7% 99.5%,70.8% 99.7%,67.4% 99.9%,62.8% 100%,49.5% 100%,36.2% 100%,31.5% 99.9%,28.1% 99.8%,25.3% 99.6%,22.8% 99.4%,20.7% 99.1%,18.8% 98.8%,17% 98.4%,15.4% 97.9%,13.9% 97.4%,12.6% 96.8%,11.3% 96.1%,10.2% 95.4%,9.1% 94.6%,8.1% 93.8%,7.2% 92.9%,6.4% 91.9%,5.6% 90.8%,4.9% 89.7%,4.3% 88.5%,3.7% 87.2%,3.1% 85.8%,2.6% 84.3%,2.2% 82.7%,1.8% 81%,1.4% 79%,1.1% 76.9%,0.8% 74.5%,0.6% 71.6%,0.4% 68.2%,0.2% 63.4%,0.1% 49.9%,0% 36.4%,0% 31.6%,0% 28%,0.1% 25%,0.2% 22.5%,0.4% 20.2%,0.6% 18.2%,0.9% 16.3%,1.3% 14.5%,1.7% 12.9%,2.2% 11.5%,2.8% 10.1%,3.5% 8.8%,4.2% 7.7%,5% 6.6%,5.9% 5.6%,6.9% 4.7%,7.9% 3.9%,9.1% 3.2%,10.4% 2.5%,11.7% 1.9%,13.2% 1.5%,14.8% 1%,16.5% 0.7%,18.4% 0.4%,20.4% 0.2%,22.6% 0.1%,25.2% 0%,28.1% 0%,31.6% 0%,36.3% 0.1%,49.5% 0.2%,62.6% 0.4%,67.2% 0.6%,70.5% 0.9%,73.3% 1.2%,75.6% 1.5%,77.6% 1.8%,79.5% 2.2%,81.2% 2.6%,82.7% 3.1%,84.2% 3.6%,85.6% 4.1%,86.8% 4.7%,88% 5.3%,89.2% 6%,90.3% 6.7%,91.3% 7.4%,92.2% 8.3%,93.2% 9.2%,94% 10.1%,94.8% 11.2%,95.6% 12.4%,96.3% 13.7%,97% 15.1%,97.6% 16.6%,98.1% 18.3%,98.6% 20.2%,99% 22.4%,99.3% 24.8%,99.6% 27.7%,99.8% 31.3%,99.9% 36.1%);   /* 5 and 6 are fuller, for photographs whose pot reaches the edge */
+  --rim6:polygon(100% 50.5%,100% 63.1%,99.9% 67.8%,99.7% 71.2%,99.5% 74.1%,99.2% 76.6%,98.9% 78.7%,98.5% 80.7%,98.1% 82.5%,97.5% 84.1%,97% 85.6%,96.3% 87%,95.6% 88.2%,94.8% 89.4%,94% 90.5%,93.1% 91.5%,92.1% 92.4%,91.1% 93.2%,90% 94%,88.9% 94.7%,87.6% 95.4%,86.3% 96%,84.9% 96.6%,83.3% 97.1%,81.7% 97.6%,79.9% 98%,78% 98.4%,75.8% 98.7%,73.4% 99%,70.6% 99.3%,67.1% 99.5%,62.5% 99.7%,49.9% 99.9%,37.2% 99.9%,32.5% 100%,28.9% 100%,26% 99.9%,23.4% 99.8%,21.1% 99.7%,19% 99.5%,17% 99.2%,15.2% 98.8%,13.6% 98.4%,12% 97.9%,10.6% 97.3%,9.3% 96.6%,8.1% 95.9%,6.9% 95.1%,5.9% 94.1%,4.9% 93.1%,4.1% 92%,3.3% 90.8%,2.6% 89.5%,2% 88.1%,1.5% 86.6%,1.1% 84.9%,0.7% 83.2%,0.5% 81.2%,0.2% 79.1%,0.1% 76.8%,0% 74.2%,0% 71.3%,0% 67.7%,0.1% 63%,0.3% 50.5%,0.5% 38%,0.7% 33.5%,1% 30.1%,1.3% 27.3%,1.6% 25%,2% 22.9%,2.5% 21%,2.9% 19.3%,3.4% 17.7%,3.9% 16.2%,4.5% 14.8%,5.1% 13.5%,5.8% 12.3%,6.5% 11.1%,7.2% 10%,8% 9%,8.9% 8%,9.9% 7%,10.9% 6.2%,12% 5.3%,13.2% 4.6%,14.5% 3.8%,16% 3.2%,17.5% 2.6%,19.3% 2%,21.2% 1.5%,23.4% 1.1%,25.8% 0.8%,28.7% 0.5%,32.2% 0.3%,37% 0.1%,49.9% 0%,62.8% 0%,67.6% 0.1%,71.2% 0.2%,74.2% 0.4%,76.7% 0.6%,78.9% 1%,80.9% 1.3%,82.8% 1.8%,84.4% 2.3%,86% 2.9%,87.4% 3.6%,88.7% 4.3%,89.9% 5.1%,91% 5.9%,92% 6.8%,93% 7.8%,93.8% 8.8%,94.7% 9.9%,95.4% 11.1%,96.1% 12.3%,96.7% 13.7%,97.3% 15.1%,97.8% 16.7%,98.3% 18.4%,98.7% 20.2%,99% 22.2%,99.3% 24.4%,99.6% 26.8%,99.8% 29.7%,99.9% 33.2%,100% 37.9%);
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6C14 2 33 3 52 4.6S86 6 100 2.6C90 7.4 71 8.6 50 7.4S15 6.6 0 6Z'/%3E%3C/svg%3E");
+  --pebble:2.1rem 1.7rem 2.3rem 1.8rem/1.8rem 2.2rem 1.7rem 2.1rem;
   --gutter:clamp(1.1rem,4.2vw,4.5rem);
   --cm:clamp(5px,.6vw,9.5px);   /* one centimetre of pot, wherever pots stand on a shelf */
 }
@@ -22,6 +32,17 @@ h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
 p{margin:0 0 1.1em;max-width:62ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
+
+/* Links are marked with a brush stroke, drawn from left to right. */
+.top nav a,.langs button,.filters a,.tabs a,.reasons a,.hands a,.kiln a,.email,.back,footer a{position:relative;display:inline-block;text-decoration:none}
+.top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.reasons a::after,.hands a::after,.kiln a::after,.email::after,.back::after,footer a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.42em;background:currentColor;-webkit-mask:var(--brush) 0 0/100% 100%;mask:var(--brush) 0 0/100% 100%;clip-path:inset(0 100% 0 0)}
+.hands a::after,.kiln a::after,.email::after,.back::after,footer .big::after{bottom:-.3em;clip-path:none}
+a[aria-current]::after,.langs button[aria-pressed=true]::after,.top nav a:hover::after,.filters a:hover::after,.tabs a:hover::after,.reasons a:hover::after,footer a:hover::after{clip-path:inset(0)!important}
+
+.kiln{z-index:1}
+/* No wall ends in a line: each lays a fading edge over the one before it. */
+.melt{position:relative;background:var(--c)}
+.melt::before{content:"";position:absolute;z-index:0;left:0;right:0;bottom:calc(100% - 1px);height:var(--melt);pointer-events:none;background:var(--c);-webkit-mask:var(--fade);mask:var(--fade);--fade:linear-gradient(to top,#000,rgb(0 0 0/.92) 12%,rgb(0 0 0/.74) 28%,rgb(0 0 0/.5) 45%,rgb(0 0 0/.26) 62%,rgb(0 0 0/.08) 82%,transparent)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 /* Languages: every text is written three times and only the chosen one is shown. */
@@ -32,7 +53,12 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 
 .skip{position:absolute;left:-99rem}
 .skip:focus{left:1rem;top:1rem;background:var(--white);padding:.6rem 1rem;z-index:5}
-.dark{background:var(--iron);color:var(--white)}
+.dark{--c:var(--iron);background:var(--iron);color:var(--white)}
+footer.melt{padding-top:2rem}
+main>:last-child{padding-bottom:calc(var(--melt) + 2rem)!important}   /* room for the footer to fade in */
+main>#piece,main>.previous{padding-bottom:0!important}
+.related,.previous .shelf:last-child{padding-bottom:calc(var(--melt) + 2rem)}
+.related .shelf{padding-bottom:0!important}
 
 /* Header and footer */
 .top{display:flex;align-items:center;gap:.6rem 2rem;padding:1.25rem var(--gutter);position:relative;z-index:4}
@@ -40,21 +66,21 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .brand img{width:2.75rem;height:2.75rem;border-radius:50%}
 .top nav{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem}
 .top nav a{text-decoration:none;padding:.5rem 0}
-.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .menu{display:none}
 .langs{display:flex}
 .langs button{font:inherit;color:inherit;background:none;border:0;padding:.5rem;cursor:pointer;min-width:2.5rem}
-.langs button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.langs button[aria-pressed=true]{font-weight:700}
+.langs button::after{left:.4rem;right:.4rem}
+.filters a[aria-current],.tabs a[aria-current]{font-weight:600}
 footer{background:var(--iron);color:var(--white);padding:clamp(2.5rem,5vw,4.5rem) var(--gutter);display:grid;grid-template-columns:1fr auto;gap:2rem 4rem;align-items:end}
 footer .big{font-size:clamp(1.5rem,3.6vw,3.25rem);letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}
 footer p{margin:0 0 .6rem}
 footer nav{display:grid;gap:.15rem;justify-items:end}
 footer nav a{text-decoration:none;padding:.3rem 0}
-footer nav a:hover{text-decoration:underline}
 
-.button{display:inline-block;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:0;border-radius:0;padding:.95rem 1.6rem;background:var(--iron);color:var(--white)}
+.button{display:inline-block;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:0;border-radius:var(--pebble);padding:1rem 1.8rem;background:var(--iron);color:var(--white)}
 .button:hover{background:#43322b}
-.hold{font:inherit;font-size:1rem;color:inherit;background:none;border:1px solid currentColor;padding:.45rem 1rem;cursor:pointer}
+.hold{font:inherit;font-size:1rem;color:inherit;border:0;border-radius:var(--pebble);background:rgb(29 21 18/.09);padding:.5rem 1.15rem;cursor:pointer}
 
 /* Pots standing on a shelf, all at one scale. --tall is the height of the picture in centimetres. */
 .pot{display:block;position:relative}
@@ -70,7 +96,7 @@ footer nav a:hover{text-decoration:underline}
 .ground{position:relative;z-index:3;padding:clamp(2.5rem,4.5vw,4.5rem) var(--gutter) clamp(1.75rem,3.2vw,2.75rem);display:flex;flex-wrap:wrap;gap:1.25rem 3rem;align-items:center;justify-content:space-between}
 .ground p{margin:0;font-size:clamp(1.9rem,3.4vw,3.2rem);font-weight:500;line-height:1.1;letter-spacing:-.025em}
 
-.show{background:var(--white);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3rem,7vw,6.5rem) var(--gutter)}
+.show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3rem,7vw,6.5rem) var(--gutter)}
 .show h2{font-size:clamp(2.4rem,5.4vw,5rem);margin-bottom:1.5rem}
 .whole{white-space:nowrap}
 .show p{margin:0 0 1.4rem;font-size:1.2rem}
@@ -78,20 +104,24 @@ footer nav a:hover{text-decoration:underline}
 .flyers{display:grid;width:min(100%,27rem);justify-self:end}
 .flyers a{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
 .flyers a.on{opacity:1;visibility:visible;transition:opacity 1.4s ease}
-.flyers img{width:100%}
+.flyers img{width:100%;border-radius:2.4rem 1.6rem 2.1rem 1.8rem/1.7rem 2.3rem 1.6rem 2.2rem}
 .flyers .hold{grid-area:2/1;justify-self:end;margin-top:1rem}
 
-.hands{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:var(--white)}
-.hands img{width:100%;height:100%;min-height:24rem;object-fit:cover;object-position:52% 40%}
+.hands{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;padding:0 0 clamp(4rem,8vw,8rem) var(--gutter)}
+.hands img{width:100%;aspect-ratio:1.32;object-fit:cover;object-position:52% 40%;clip-path:var(--rim1)}
 .hands div{padding:clamp(2rem,5vw,5rem) var(--gutter) clamp(2rem,5vw,5rem) clamp(1.5rem,4vw,4rem);align-self:end}
 .hands h2{font-size:clamp(1.8rem,3.1vw,2.9rem);line-height:1.12;margin-bottom:1.6rem}
 
-.kilns{display:grid;grid-template-columns:1fr 1fr}
+.kilns{isolation:isolate;overflow-x:clip;margin-block:calc(var(--melt)*.3) calc(var(--melt)*.6);position:relative;display:grid;grid-template-columns:1fr 1fr;padding-top:3rem}
 .kiln{display:flex;flex-direction:column}
 .kiln figure{margin:0 0 -4rem;display:flex;justify-content:center;overflow-x:clip}
 .kiln img{width:auto;height:auto;max-height:min(100vh,52rem,57vw);flex:none}   /* the backdrop fades out inside the image itself, so there is no edge to see */
 .kiln div{position:relative;padding:clamp(1.5rem,3.5vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
 .kiln h2{margin-bottom:1.2rem}
+/* The dark pool behind the anagama pot thins out on every side. */
+.kiln.wood{position:relative;background:none}
+.kiln.wood::before{content:"";position:absolute;z-index:-1;inset:calc(var(--melt)*-.55) -16% calc(var(--melt)*-.55) -30%;background:var(--iron);-webkit-mask:radial-gradient(closest-side,#000 68%,rgb(0 0 0/.8) 76%,rgb(0 0 0/.42) 86%,rgb(0 0 0/.12) 95%,transparent);mask:radial-gradient(closest-side,#000 68%,rgb(0 0 0/.8) 76%,rgb(0 0 0/.42) 86%,rgb(0 0 0/.12) 95%,transparent)}
+.kiln.wood div{padding-right:clamp(3rem,9vw,9rem)}
 
 .section{padding:clamp(3rem,7vw,6.5rem) var(--gutter);overflow-x:clip}
 .section>h2{margin-bottom:2rem}
@@ -111,34 +141,40 @@ footer nav a:hover{text-decoration:underline}
 .page-head{padding:clamp(1.5rem,4vw,3.5rem) var(--gutter) clamp(1.5rem,3vw,2.5rem)}
 .page-head p{margin-top:1.4rem;font-size:1.25rem;line-height:1.4}
 .filters{padding:0 var(--gutter) 1.5rem;display:flex;flex-wrap:wrap;gap:.35rem 1.6rem}
-.filters a{text-decoration:none;padding:.4rem 0}
-.filters a:hover{text-decoration:underline}
-.filters a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
+.filters a{padding:.4rem 0}
 #intro{padding:0 var(--gutter)}
 .none{margin:0;padding:0 var(--gutter) 3rem}
-/* The pots of a row stand on one level, their names below. */
-.shelf{overflow-x:clip;list-style:none;margin:0;padding:0 0 3.5rem;display:grid;grid-template-columns:repeat(var(--across,5),minmax(0,1fr))}
-.shelf li{display:grid;grid-template-rows:subgrid;grid-row:span 2}
-.shelf li>a{display:grid;grid-template-rows:subgrid;grid-row:span 2;text-decoration:none}
+/* Pots take the room they need and stand slightly off one another, as on a studio table. */
+.shelf{overflow-x:clip;list-style:none;margin:0;padding:0 var(--gutter) 5rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 clamp(.2rem,2.6vw,3.4rem)}
+.shelf li{position:relative;top:var(--drift,0)}
+.shelf li:nth-child(7n+2){--drift:2.1rem}
+.shelf li:nth-child(7n+3){--drift:.5rem}
+.shelf li:nth-child(7n+4){--drift:2.8rem}
+.shelf li:nth-child(7n+5){--drift:1.1rem}
+.shelf li:nth-child(7n+6){--drift:2.4rem}
+.shelf li>a{display:flex;flex-direction:column;align-items:center;text-decoration:none}
 /* Pots photographed on black stand on a dark wall, so their own background melts into it. */
-.shelf.night{--quiet:#c9c2bc;background:#14100e;color:var(--white)}
-.shelf .pot{align-self:end;justify-self:center;margin-top:calc(max(3rem,var(--up)*var(--tall)*var(--cm) + 1rem));transition:translate .35s cubic-bezier(.2,.8,.2,1)}
-.shelf .tag{position:relative;z-index:2;padding:1.6rem 1rem 0;text-align:center}
+.shelf.night{--c:#14100e;--quiet:#c9c2bc;margin-top:var(--melt);padding-bottom:calc(var(--melt) + 4rem);color:var(--white)}
+.shelf .pot{margin-top:calc(max(3.5rem,var(--up)*var(--tall)*var(--cm) + 1.5rem))}
+.shelf .tag{position:relative;z-index:2;width:11rem;min-height:6.4rem;padding:1.5rem 0 0;text-align:center}
 .shelf h2,.shelf h3{font-size:1.05rem;line-height:1.25;letter-spacing:-.005em;font-weight:600;margin:0 0 .15rem}
 .shelf a:hover h2,.shelf a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .price{color:var(--quiet)}
 .price s{margin-right:.5em}
-.previous{background:var(--white);padding-top:clamp(2.5rem,5vw,4.5rem)}
+.previous,.back-to-wall{--c:var(--wall)}
+.previous{padding-top:2rem}
+.night+.after{margin-top:0}
 .previous>h2,.related>h2{padding:0 var(--gutter) .5rem}
-.related.night{background:#14100e;color:var(--white)}
-.related{padding-top:clamp(2.5rem,5vw,4.5rem)}
-.related .shelf{--across:4}
+.related.night{--c:#14100e;color:var(--white);margin-top:var(--melt)}
+.related{padding-top:clamp(1.5rem,4vw,3.5rem)}
+.related .shelf.night{margin-top:0;background:none}
+.related .shelf.night::before{display:none}
 
 /* One piece: the wall takes the colour of its glaze */
 body.glazed .top{color:var(--on)}
 body.glazed .top.open{background:var(--glaze)}
 .plinth{background:var(--glaze);color:var(--on)}
-.plinth{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(19rem,1fr);gap:0 clamp(1.5rem,5vw,5rem);padding:5.3rem var(--gutter) 0;margin-top:-5.3rem;align-items:end;position:relative;overflow:clip}
+.plinth{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(19rem,1fr);gap:0 clamp(1.5rem,5vw,5rem);padding:5.3rem var(--gutter) calc(var(--melt)*.85);margin-top:-5.3rem;align-items:end;position:relative;overflow:clip}
 .plinth figure{margin:0;display:flex;justify-content:center;padding-top:1rem}
 .plinth .pot .body{height:auto;width:auto;max-width:100%;max-height:min(74vh,46rem)}
 .plinth .facts{position:relative;z-index:2;padding:2rem 0 clamp(2rem,5vw,4.5rem);align-self:center}
@@ -150,90 +186,96 @@ body.glazed .top.open{background:var(--glaze)}
 .plinth .button:hover{background:var(--on);text-decoration:underline}
 .plinth .back{display:inline-block;margin-bottom:2rem}
 .plinth figure{padding-bottom:clamp(.7rem,1.3vw,1.25rem);position:relative;z-index:1}
-.photos{display:flex;flex-wrap:wrap;gap:.75rem;padding:clamp(1.5rem,3vw,2.5rem) var(--gutter)}
-.photos img{height:clamp(17rem,31vw,30rem);width:auto;object-fit:cover}
-.buying{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;padding:clamp(2rem,4vw,3.5rem) var(--gutter);background:var(--white)}
+.photos{--c:var(--wall);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(1rem,2.4vw,2.6rem);padding:1.5rem var(--gutter) clamp(3rem,6vw,6rem)}
+.photos a{position:relative;z-index:1}
+.photos img{height:clamp(17rem,30vw,29rem);width:auto;object-fit:cover;clip-path:var(--rim1)}
+.photos a:nth-child(4n+2) img{clip-path:var(--rim2);height:clamp(15rem,25vw,24rem)}
+.photos a:nth-child(4n+3) img{clip-path:var(--rim3)}
+.photos a:nth-child(4n) img{clip-path:var(--rim4);height:clamp(15rem,26vw,25rem)}
+.photos a:nth-child(even){top:1.4rem}
+.buying{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;padding:clamp(1rem,3vw,2.5rem) var(--gutter) clamp(3rem,6vw,6rem)}
 .buying h2{font-size:clamp(1.6rem,2.6vw,2.4rem)}
 .buying p{font-size:1.15rem;margin:0}
 
 /* The About pages */
 .tabs{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem;padding:.25rem var(--gutter) 0}
-.tabs a{text-decoration:none;padding:.45rem 0}
-.tabs a:hover{text-decoration:underline}
-.tabs a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
+.tabs a{padding:.45rem 0}
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,6vw,6rem);padding:clamp(1.5rem,4vw,3.5rem) var(--gutter) clamp(3rem,6vw,6rem);align-items:start}
 .split h1,.split h2{margin-bottom:2rem}
 .split h1{font-size:clamp(2.8rem,6.2vw,5.8rem)}
 .split [lang]>p:first-child{font-size:1.35rem;line-height:1.4;letter-spacing:-.01em}
-.split+.split{background:var(--white)}
-.split img{width:100%}
+.split img{width:100%;clip-path:var(--rim2)}
+.split+.split img{clip-path:var(--rim4)}
 .cv{padding:0 var(--gutter) 5rem;display:grid;gap:4rem}
 .cv section{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:1.5rem}
 .cv h2{font-size:clamp(1.7rem,2.8vw,2.5rem)}
 .cv ul{list-style:none;margin:0;padding:0;display:grid;gap:2rem}
 .cv li p{margin:.2rem 0 0;color:var(--quiet)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 var(--gutter) 4rem}
-.pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2.6rem);padding:0 var(--gutter) 6rem}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;clip-path:var(--rim3)}
+.pair img+img{clip-path:var(--rim1);translate:0 2rem}
 
 /* Portfolio: photographs keep their shape and share a height, so each row fills the width.
    --r is width divided by height, of one photograph or of all the photographs of a work together. */
 .folio{padding:clamp(2rem,4vw,3.5rem) var(--gutter) clamp(3rem,6vw,5.5rem)}
-.folio.slip{background:var(--white)}
 .folio>h2{margin-bottom:2rem}
 .folio>h3{font-size:1.4rem;margin:2.5rem 0 1rem}
 .folio>h2+h3{margin-top:0}
 .works{--tall:19rem;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2.75rem 1.5rem}
 .works li{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--tall));max-width:calc(var(--r)*var(--tall)*1.45)}
-.works.bare{gap:.75rem}
-.views{display:flex;gap:.5rem}
+.works.bare{gap:1.25rem}
+.views{display:flex;gap:1rem}
 .views a{flex:calc(var(--r)*100) 1 0;min-width:0}
-.views img{width:100%}
+.views img{width:100%;clip-path:var(--rim5)}
+.views a:nth-child(even) img{clip-path:var(--rim6)}
 .works li h3{margin:.9rem 0 .3rem}
 .works li p{margin:0;color:var(--quiet)}
 
 /* Commissions */
-.offers{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:0 var(--gutter) 5rem}
-.offers img{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:1.5rem}
+.offers{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(1.5rem,5vw,5rem);padding:0 var(--gutter) 5rem}
+.offers section+section{padding-top:clamp(0rem,6vw,6rem)}
+.offers img{width:100%;aspect-ratio:5/4;object-fit:cover;clip-path:var(--rim4);margin-bottom:1.5rem}
+.offers section+section img{clip-path:var(--rim2)}
 .offers h2{font-size:clamp(1.6rem,2.8vw,2.5rem);margin-bottom:.7rem}
-.steps{background:var(--white);padding:clamp(3rem,6vw,5.5rem) var(--gutter)}
+.steps{padding:clamp(3rem,6vw,5.5rem) var(--gutter)}
 .steps>h2{margin-bottom:2.5rem}
 .steps ol{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem clamp(1.5rem,4vw,4rem)}
 .steps li{counter-increment:step}
 .steps li::before{content:counter(step);display:block;font-size:3.5rem;font-weight:500;line-height:1;letter-spacing:-.04em;margin-bottom:.9rem}
 .steps h3{font-size:1.3rem;margin-bottom:.5rem}
 .steps p,.notes p{margin:0}
-.wide img{width:100%;height:clamp(18rem,52vw,44rem);object-fit:cover;object-position:50% 45%}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem clamp(1.5rem,4vw,4rem);padding:clamp(3rem,6vw,5.5rem) var(--gutter)}
+.wide{padding:0 var(--gutter)}
+.wide img{clip-path:var(--rim3);width:100%;height:clamp(18rem,52vw,44rem);object-fit:cover;object-position:50% 45%}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem clamp(1.5rem,4vw,4rem);margin-top:calc(var(--melt) + 1rem);padding:clamp(1rem,3vw,3rem) var(--gutter)}
+.notes>*{position:relative}
 .notes h2{font-size:1.6rem;margin-bottom:.9rem}
 
 /* Contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
 .contact>div{padding:clamp(1.5rem,4vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
-.contact>img{width:100%;height:100%;min-height:22rem;object-fit:cover;object-position:48% 30%}
+.contact>img{width:calc(100% - var(--gutter));aspect-ratio:1.05;object-fit:cover;object-position:48% 30%;clip-path:var(--rim2)}
 .contact h1{margin-bottom:1.5rem}
 .contact p{font-size:1.2rem}
 .reasons{list-style:none;margin:2rem 0;padding:0;display:grid}
-.reasons a{display:block;padding:.85rem 0;font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.2;letter-spacing:-.015em;text-decoration:none;border-bottom:1px solid #b9b7b0}
-.reasons a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.reasons a{padding:.55rem 0;font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.2;letter-spacing:-.015em}
 .email{font-size:clamp(1.15rem,2vw,1.6rem);display:inline-block;margin:.5rem 0 1.25rem;overflow-wrap:anywhere}
 
-@media(max-width:1100px){.shelf{--across:4}.related .shelf{--across:3}}
 @media(max-width:860px){
   :root{--cm:6px}
   .top{flex-wrap:wrap}
-  .menu{display:block;font:inherit;font-weight:600;color:inherit;background:none;border:1px solid currentColor;padding:.5rem 1rem;cursor:pointer}
+  .menu{display:block;font:inherit;font-weight:600;color:inherit;border:0;border-radius:var(--pebble);background:rgb(128 118 110/.24);padding:.55rem 1.1rem;cursor:pointer}
   .top nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:.5rem 0 1rem}
   .top.open nav{display:flex}
   .top nav a{font-size:1.9rem;letter-spacing:-.02em;padding:.45rem 0}
-  .shelf{--across:3}
   .split,.plinth,.hands,.contact,.show,.buying{grid-template-columns:1fr}
-  .hands div{padding-left:var(--gutter)}
+  .hands{padding-right:var(--gutter)}
+  .hands div{padding-inline:0}
   .flyers{justify-self:start}
   .works{--tall:13rem}
   .cv section{grid-template-columns:1fr;gap:1rem}
   .plinth .pot .body{max-height:58vh}
   .plinth .facts{padding-top:5rem}
-  .contact>img{order:-1;max-height:60vw}
+  .contact>img{order:-1;width:calc(100% - 2*var(--gutter));margin-inline:auto;aspect-ratio:1.2}
 }
 @media(max-width:640px){
   :root{--cm:5.2px}
@@ -247,17 +289,20 @@ body.glazed .top.open{background:var(--glaze)}
   .entrance h1 span{display:block}
   .lineup{min-height:0;padding-top:1.5rem}
   .lineup .extra{display:none}
-  .shelf,.related .shelf{--across:2}
-  .shelf .tag{padding-inline:.6rem}
+  .shelf{gap:0 .6rem}
+  .shelf .tag{width:9.7rem}
   .kiln img{max-width:120%;max-height:none}
   .kiln figure{margin-bottom:-3rem}
   .kilns,.offers,.steps ol,.notes,footer{grid-template-columns:1fr}
   .offers{gap:2.5rem}
   footer nav{justify-items:start}
-  .photos{display:grid;grid-template-columns:1fr 1fr}
-  .photos img{width:100%;height:auto;aspect-ratio:3/4}
-  .photos a:last-child:nth-child(odd){grid-column:span 2}
-  .photos a:last-child:nth-child(odd) img{aspect-ratio:1}
+  .photos img,.photos a:nth-child(n) img{height:auto;width:72vw;aspect-ratio:auto}
+  .photos a:nth-child(odd){margin-right:14vw}
+  .photos a:nth-child(even){margin-left:14vw;top:0}
+  .kilns{padding-top:0}
+  .kiln.wood::before{inset:calc(var(--melt)*-.7) -75% calc(var(--melt)*-1.15)}
+  .kiln.wood div{padding-right:var(--gutter)}
+  .kiln+.kiln{margin-top:calc(var(--melt)*1.5)}
 }
 
 /* Movement. The heap of pots is the moving part of the site; the rest only answers the visitor. */
@@ -269,7 +314,20 @@ body.glazed .top.open{background:var(--glaze)}
   .jar a.moving{transition:transform .35s ease-out}
   .jar a.chosen{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.shelf a:hover .pot{translate:0 -.5rem}}
+/* A pot that is touched rocks on its foot, and comes to rest. */
+@keyframes rock{0%,100%{rotate:0deg}18%{rotate:-3.4deg}40%{rotate:2.4deg}60%{rotate:-1.3deg}80%{rotate:.6deg}}
+.pot{transform-origin:50% 100%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.shelf a:hover .pot,.lineup a:hover .pot{animation:rock 1.5s cubic-bezier(.35,0,.4,1)}}
+@media(prefers-reduced-motion:no-preference){
+  .top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.reasons a::after,footer a::after{transition:clip-path .45s cubic-bezier(.3,.7,.2,1)}
+  .button,.menu,.hold{transition:border-radius .5s ease,background-color .3s}
+  .button:hover,.menu:hover,.hold:hover{border-radius:1.7rem 2.3rem 1.8rem 2.2rem/2.2rem 1.7rem 2.2rem 1.7rem}
+  /* The outline of the large photographs shifts slowly while they pass, as clay does under the hands. */
+  @supports(animation-timeline:view()){
+    @keyframes throw{from{clip-path:var(--rim3)}to{clip-path:var(--rim2)}}
+    .hands img,.wide img,.offers img,.contact>img{animation:throw linear both;animation-timeline:view()}
+  }
+}
 /* Without movement, both flyers are shown side by side. */
 @media(prefers-reduced-motion:reduce){
   .flyers{grid-template-columns:1fr 1fr;gap:1rem;width:100%}
