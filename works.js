@@ -929,7 +929,7 @@ const WORKS = [
   "name": "Small Wood-fired Vessel",
   "price": 140.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "anagama-wood-fired-pieces",
     "small-vessels"
@@ -955,7 +955,7 @@ const WORKS = [
   "name": "Small Wood-fired Vessel",
   "price": 180.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "anagama-wood-fired-pieces",
     "small-vessels"
@@ -981,7 +981,7 @@ const WORKS = [
   "name": "Small Wood-fired Vessel",
   "price": 180.0,
   "was": null,
-  "sold": false,
+  "sold": true,
   "categories": [
     "anagama-wood-fired-pieces",
     "small-vessels"
