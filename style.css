@@ -68,8 +68,8 @@ footer nav a:hover{text-decoration:underline}
 .entrance h1{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(34*var(--cm));z-index:1;display:flex;justify-content:space-between;font-size:min(10.2vw,17vh);line-height:.9;letter-spacing:-.045em;font-weight:500}
 .lineup{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;padding:calc(1*var(--cm)) var(--gutter) 0;min-height:calc(43*var(--cm))}
 .lineup>div{display:flex;align-items:end;justify-content:space-evenly}
-.ground{position:relative;z-index:3;background:var(--floor);padding:clamp(1.5rem,3vw,2.5rem) var(--gutter) clamp(1.75rem,3.2vw,2.75rem);display:flex;flex-wrap:wrap;gap:1.25rem 3rem;align-items:center;justify-content:space-between}
-.ground p{margin:0;font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.25;letter-spacing:-.015em;max-width:34ch}
+.ground{position:relative;z-index:3;padding:clamp(2.5rem,4.5vw,4.5rem) var(--gutter) clamp(1.75rem,3.2vw,2.75rem);display:flex;flex-wrap:wrap;gap:1.25rem 3rem;align-items:center;justify-content:space-between}
+.ground p{margin:0;font-size:clamp(1.9rem,3.4vw,3.2rem);font-weight:500;line-height:1.1;letter-spacing:-.025em}
 
 .show{background:var(--white);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(3rem,7vw,6.5rem) var(--gutter)}
 .show h2{font-size:clamp(2.4rem,5.4vw,5rem);margin-bottom:1.5rem}
