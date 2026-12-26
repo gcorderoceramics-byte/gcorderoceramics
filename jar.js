@@ -11,10 +11,11 @@ function startJar(box, calm, button) {
     lean = {x: 0, y: 1};
     width = box.clientWidth;
     // Side of a square as large as each pot: chosen so the heap stays about as tall however many pots there are.
-    const size = Math.max(74, Math.min(195, Math.sqrt(Math.max(1050, Math.min(1500, width * 1.1 + 900)) * 0.72 * width / box.children.length)));
+    const size = Math.max(74, Math.min(195, Math.sqrt(Math.max(1050, Math.min(1500, width * 1.1 + 900)) * 0.72 * width / box.querySelectorAll("a").length)));
     engine = Engine.create({positionIterations: 10, velocityIterations: 8});
     let area = 0;
-    pots = [...box.children].map((el) => {
+    pots = [...box.querySelectorAll("a")].map((el) => {
+      const halo = el.previousElementSibling;   // the soft background, moved together with its pot but always behind all pots
       const c = CUTOUTS[el.dataset.photo];
       const hull = c.hull.map(([x, y]) => ({x, y}));
       let k = size / Math.sqrt(Math.abs(Vertices.area(hull, true)));
@@ -24,10 +25,11 @@ function startJar(box, calm, button) {
       el.style.width = c.w * k + "px";
       el.style.height = c.h * k + "px";
       el.style.transformOrigin = `${mid.x * k}px ${mid.y * k}px`;
-      return {el, w: c.w * k, h: c.h * k, mx: mid.x * k, my: mid.y * k, natural: Math.max(c.w, c.h) / (Math.max(c.w, c.h) * k),
+      Object.assign(halo.style, {width: el.style.width, height: el.style.height, transformOrigin: el.style.transformOrigin});
+      return {el, halo, w: c.w * k, h: c.h * k, mx: mid.x * k, my: mid.y * k, natural: Math.max(c.w, c.h) / (Math.max(c.w, c.h) * k),
         points: hull.map((p) => ({x: p.x * k, y: p.y * k}))};
     });
-    height = Math.round(area / 0.72 / width + size * 1.5);
+    height = Math.round(area / 0.72 / width + size * 0.8);
     box.style.height = height + "px";
     const wall = {isStatic: true, friction: 0.3}, d = 600;
     Composite.add(engine.world, [
@@ -43,6 +45,13 @@ function startJar(box, calm, button) {
       Composite.add(engine.world, p.body);
     });
     for (let i = 0; i < 260; i++) step();   // let the heap settle before anyone sees it
+    // Take away the empty space above the heap, leaving room for one pot to jump.
+    const spare = Math.round(Math.min(...pots.map((p) => p.body.bounds.min.y)) - size * 0.9);
+    if (spare > 0) {
+      height -= spare;
+      box.style.height = height + "px";
+      engine.world.bodies.forEach((b) => Body.setPosition(b, {x: b.position.x, y: b.position.y - spare}));
+    }
     // From here on a lid keeps the pots below the heading.
     Body.setPosition(engine.world.bodies[1], {x: width / 2, y: -d / 2});
     pots.forEach(show);
@@ -59,7 +68,7 @@ function startJar(box, calm, button) {
       }
     });
   }
-  const pose = (p, x, y, angle, scale) => { p.el.style.transform = `translate(${x - p.mx}px,${y - p.my}px) rotate(${angle}rad) scale(${scale})`; };
+  const pose = (p, x, y, angle, scale) => { p.halo.style.transform = p.el.style.transform = `translate(${x - p.mx}px,${y - p.my}px) rotate(${angle}rad) scale(${scale})`; };
   const show = (p) => { if (p !== chosen) pose(p, p.body.position.x, p.body.position.y, p.body.angle, 1); };
 
   function tick() {
@@ -75,7 +84,7 @@ function startJar(box, calm, button) {
     const moved = Math.max(-70, Math.min(70, scrollY - lastY));
     lastY = scrollY;
     const b = box.getBoundingClientRect();
-    if (calm.matches || b.top > innerHeight || b.bottom < 0 || Math.abs(moved) < 1) return;
+    if (calm.matches || !b.height || b.top > innerHeight || b.bottom < 0 || Math.abs(moved) < 1) return;
     if (chosen && Math.abs(scrollY - liftedAt) > 60) choose(null);
     const push = Math.abs(moved), any = () => Math.random() * 2 - 1, cap = (v, m) => Math.max(-m, Math.min(m, v));
     tip = cap(tip + moved * 0.012, 0.8);   // the jar tips one way going down, the other going up

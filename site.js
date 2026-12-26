@@ -1,12 +1,15 @@
 const EMAIL = "Gcorderoceramics@gmail.com";
 const UI = {
-  en: {skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
+  en: {portfolio: "Portfolio", open: "Menu", close: "Close", buy: "How to buy", buying: "Write to me about the piece and we arrange payment and delivery together by email. I ship anywhere in the world, and shipping is invoiced separately.", more: "Other pieces", place: "Geneva and New York City",
+       skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", none: "No pieces from this group are for sale at the moment.", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
        dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission", commissionBody: "Hello Gabriel,\n\nMy idea:\n\nRough size:\n\nDate, if there is one:\n\nBudget, if I have one in mind:\n\nMeeting in person or by video:\n"},
-  fr: {skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
+  fr: {portfolio: "Portfolio", open: "Menu", close: "Fermer", buy: "Comment acheter", buying: "Écrivez-moi au sujet de la pièce et nous conviendrons ensemble, par e-mail, du paiement et de la livraison. J’expédie dans le monde entier ; l’expédition fait l’objet d’une facture séparée.", more: "Autres pièces", place: "Genève et New York",
+       skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", none: "Aucune pièce de ce groupe n’est en vente pour le moment.", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
        dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande", commissionBody: "Bonjour Gabriel,\n\nMon idée :\n\nTaille approximative :\n\nDate souhaitée, le cas échéant :\n\nBudget éventuel :\n\nEntretien en personne ou en visioconférence :\n"},
-  de: {skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
+  de: {portfolio: "Portfolio", open: "Menü", close: "Zu", buy: "So kaufen Sie", buying: "Schreiben Sie mir zu diesem Stück; Zahlung und Lieferung vereinbaren wir gemeinsam per E-Mail. Ich versende weltweit, der Versand wird separat verrechnet.", more: "Weitere Stücke", place: "Genf und New York",
+       skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", none: "Aus dieser Gruppe steht zurzeit kein Stück zum Verkauf.", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
        dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag", commissionBody: "Guten Tag Gabriel\n\nMeine Idee:\n\nUngefähre Grösse:\n\nWunschtermin, falls vorhanden:\n\nBudget, falls bekannt:\n\nGespräch persönlich oder per Video:\n"},
 };
@@ -31,52 +34,83 @@ function tr(text) {
 const money = (n) => "CHF " + n.toLocaleString("de-CH", {minimumFractionDigits: n % 1 ? 2 : 0});
 const priceOf = (w) => (w.sold ? t("sold") : (w.was ? `<s>${money(w.was)}</s>` : "") + money(w.price));
 
-const ABOUT = ["portfolio.html", "statement.html"];   // these belong to "About" in the menu
+const ABOUT = ["statement.html", "cv.html"];   // these belong to "About" in the menu
+const page = () => location.pathname.split("/").pop() || "index.html";
+const query = () => new URLSearchParams(location.search);
 function drawFrame() {
-  const here = location.pathname.split("/").pop() || "index.html";
-  const links = [["work.html", "work"], ["commissions.html", "commissions"], ["about.html", "about"], ["cv.html", "cv"], ["contact.html", "contact"]];
-  $("#top").innerHTML = `<a class="skip" href="#main">${t("skip")}</a>
-    <a class="brand" href="index.html"><img src="photos/logo.webp" alt="" width="52" height="52">Gabriel Cordero</a>
-    <nav aria-label="${t("menu")}">${links.map(([href, k]) => `<a href="${href}"${here === href ? ' aria-current="page"' : href === "about.html" && ABOUT.includes(here) ? ' aria-current="true"' : ""}>${t(k)}</a>`).join("")}</nav>
-    <div class="langs" role="group" aria-label="${t("language")}">${[["en", "English"], ["fr", "Français"], ["de", "Deutsch"]].map(([l, n]) => `<button type="button" data-set="${l}" aria-label="${n}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("")}</div>`;
-  $("#foot").innerHTML = `<span>Gabriel Cordero Ceramics</span><a href="mailto:${EMAIL}">${EMAIL}</a>`;
+  const here = page(), top = $("#top"), open = top.classList.contains("open");
+  const links = [["work.html", "work"], ["portfolio.html", "portfolio"], ["commissions.html", "commissions"], ["about.html", "about"], ["contact.html", "contact"]]
+    .map(([href, k]) => `<a href="${href}"${here === href ? ' aria-current="page"' : href === "about.html" && ABOUT.includes(here) ? ' aria-current="true"' : ""}>${t(k)}</a>`).join("");
+  top.innerHTML = `<a class="skip" href="#main">${t("skip")}</a>
+    <a class="brand" href="index.html"><img src="photos/logo.webp" alt="" width="44" height="44">Gabriel Cordero</a>
+    <nav id="nav" aria-label="${t("menu")}">${links}</nav>
+    <div class="langs" role="group" aria-label="${t("language")}">${[["en", "English"], ["fr", "Français"], ["de", "Deutsch"]].map(([l, n]) => `<button type="button" data-set="${l}" aria-label="${n}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("")}</div>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="${open}">${t(open ? "close" : "open")}</button>`;
+  $("#foot").innerHTML = `<div><p>${t("place")}</p><a class="big" href="mailto:${EMAIL}">${EMAIL}</a></div><nav aria-label="Gabriel Cordero Ceramics">${links}</nav>`;
 }
 
+// A pot at its true size beside the others. A new piece without a cut-out falls back to its ordinary photograph.
+// Behind it lies a little of the photograph's own background, fading out softly.
+const glow = (p) => GLOWS[p] ? `<img class="glow" src="photos/cutouts/glow/${p}.webp" alt="" draggable="false" style="left:${GLOWS[p][0]}%;top:${GLOWS[p][1]}%;width:${GLOWS[p][2]}%;height:${GLOWS[p][3]}%">` : "";
+const pot = (w, folder, alt, lazy) => `<span class="pot" style="--tall:${w.tall || 18};--up:${GLOWS[w.photos[0]] ? -GLOWS[w.photos[0]][1] / 100 : 0}">${glow(w.photos[0])}<img class="body" src="photos/cutouts/${folder}${w.photos[0]}.webp" onerror="this.onerror=null;this.src='photos/small/${w.photos[0]}.webp'" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}></span>`;
+const onShelf = (list, h, eager) => list.map((w, i) => `<li><a href="piece.html?p=${w.slug}">${pot(w, "", tr(w.name), i >= eager)}<span class="tag"><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></span></a></li>`).join("");
+
+// One shelf for pots photographed on a light background, then one on a dark wall for those photographed on black.
+const isDark = (w) => !!(GLOWS[w.photos[0]] || [])[4];
+const walls = (list, h, eager) => [false, true].map((dark) => {
+  const some = list.filter((w) => isDark(w) === dark);
+  return some.length ? `<ul class="shelf${dark ? " night" : ""}">${onShelf(some, h, eager)}</ul>` : "";
+}).join("");
+
+function drawEntrance() {
+  const list = LINEUP.map((slug) => WORKS.find((w) => w.slug === slug)).filter(Boolean);
+  const one = (w, extra) => `<a class="${extra ? "extra" : ""}" href="piece.html?p=${w.slug}">${pot(w, "large/", tr(w.name))}</a>`;
+  $("#lineup").innerHTML = `<div>${list.slice(0, 2).map((w, i) => one(w, !i)).join("")}</div>${one(list[2])}<div>${list.slice(3).map((w, i) => one(w, i > 0)).join("")}</div>`;
+}
+
+const FILTERS = ["anagama-wood-fired-pieces", "gas-fired-pieces", "drinking-wares", "jars", "small-vessels", "large-vessels", "sculptural"];
 function drawWork() {
-  const chosen = new URLSearchParams(location.search).get("c");
+  const chosen = query().get("c");
   const c = CATEGORIES[chosen] ? chosen : null;
-  const used = Object.keys(CATEGORIES).filter((k) => WORKS.some((w) => w.categories.includes(k)));
+  const used = FILTERS.filter((k) => WORKS.some((w) => w.categories.includes(k)));
   $("#filters").innerHTML = [[null, t("all")], ...used.map((k) => [k, CATEGORIES[k][lang()][0]])]
     .map(([k, n]) => `<a href="work.html${k ? "?c=" + k : ""}"${k === c ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   $("#intro").innerHTML = c ? `<p>${CATEGORIES[c][lang()][1] || DEFAULT_INTRO[lang()]}</p>` : "";
   const list = WORKS.filter((w) => !c || w.categories.includes(c));
   const now = list.filter((w) => !w.sold), sold = list.filter((w) => w.sold);
-  const items = (group, h, eager) => group.map((w, i) => `<li><a href="piece.html?p=${w.slug}"><span class="shot">${w.photos.slice(0, 2).map((p, n) => `<img src="photos/thumbs/${p}.webp" onerror="this.onerror=null;this.src='photos/small/${p}.webp'" alt="${n ? "" : esc(tr(w.name))}"${i >= eager || n ? ' loading="lazy"' : ""}>`).join("")}</span><${h}>${esc(tr(w.name))}</${h}><span class="price">${priceOf(w)}</span></a></li>`).join("");
-  $("#grid").innerHTML = items(now, "h2", 8);
+  $("#grid").innerHTML = walls(now, "h2", 10);
   $("#grid").hidden = !now.length;
   $("#none").hidden = !!now.length;
   $("#none").textContent = t("none");
   // Sold pieces move here by themselves as soon as works.js says "sold": true.
   $("#previous").hidden = !sold.length;
-  $("#sold").innerHTML = items(sold, "h3", now.length ? 0 : 8);
+  $("#sold").innerHTML = walls(sold, "h3", now.length ? 0 : 10);
 }
 
 function drawPiece() {
-  const w = WORKS.find((x) => x.slug === new URLSearchParams(location.search).get("p"));
-  $("#back").textContent = t("back");
-  if (!w) { $("#piece").innerHTML = `<h1>${t("missing")}</h1>`; return; }
+  const w = WORKS.find((x) => x.slug === query().get("p"));
+  if (!w) { $("#piece").innerHTML = `<div class="page-head"><h1>${t("missing")}</h1><p><a href="work.html">${t("back")}</a></p></div>`; return; }
   const name = tr(w.name);
   document.title = `${name} | Gabriel Cordero Ceramics`;
-  const link = location.href.split("?")[0] + "?p=" + w.slug;
-  $("#piece").innerHTML = `<div class="photos">${w.photos.map((p, i) => `<a href="photos/${p}.webp"><img src="photos/${p}.webp" alt="${esc(name)}, ${t("photo")} ${i + 1}"${i ? ' loading="lazy"' : ""}></a>`).join("")}</div>
-    <div class="facts"><h1>${esc(name)}</h1><p class="price">${priceOf(w)}</p><ul>${w.details.map((d) => `<li>${esc(tr(d))}</li>`).join("")}</ul>
-    ${w.sold ? `<a class="button" href="commissions.html">${t("similar")}</a>` : `<a class="button" href="${esc(mail(t("subject") + name, t("body") + name + "\n" + link + "\n"))}">${t("ask")}</a>`}</div>`;
+  const link = SITE + "piece.html?p=" + w.slug, glaze = w.glaze || "#d3d2cc";
+  const light = parseInt(glaze.slice(1, 3), 16) * 0.3 + parseInt(glaze.slice(3, 5), 16) * 0.59 + parseInt(glaze.slice(5, 7), 16) * 0.11 > 128;
+  document.body.classList.add("glazed");
+  document.body.style.setProperty("--glaze", glaze);
+  document.body.style.setProperty("--on", light ? "#1d1512" : "#f8f8f6");
+  const near = WORKS.filter((x) => x !== w && !x.sold && x.name !== w.name && isDark(x) === isDark(w)), kin = near.filter((x) => x.categories[0] === w.categories[0]);
+  const more = [...kin, ...near.filter((x) => !kin.includes(x))].slice(0, 4);
+  $("#piece").innerHTML = `<div class="plinth"><figure>${pot(w, "large/", name)}</figure>
+    <div class="facts"><a class="back" href="work.html">${t("back")}</a><h1>${esc(name)}</h1><p class="price">${priceOf(w)}</p><ul>${w.details.map((d) => `<li>${esc(tr(d))}</li>`).join("")}</ul>
+    ${w.sold ? `<a class="button" href="commissions.html">${t("similar")}</a>` : `<a class="button" href="${esc(mail(t("subject") + name, t("body") + name + "\n" + link + "\n"))}">${t("ask")}</a>`}</div></div>
+    <div class="photos">${w.photos.map((p, i) => `<a href="photos/${p}.webp"><img src="photos/${p}.webp" alt="${esc(name)}, ${t("photo")} ${i + 1}" loading="lazy"></a>`).join("")}</div>
+    ${w.sold ? "" : `<section class="buying"><h2>${t("buy")}</h2><p>${t("buying")}</p></section>`}
+    <section class="related${isDark(w) ? " night" : ""}"><h2>${t("more")}</h2>${walls(more, "h3", 0)}</section>`;
 }
 
 function drawGallery() {
   const box = $("#gallery");
-  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
-  [...box.children].forEach((a) => {
+  if (!box.children.length) box.innerHTML = GALLERY.filter((p) => CUTOUTS[p]).map((p) => `<span class="halo">${glow(p)}</span><a data-photo="${p}"><img src="photos/cutouts/${p}.webp" alt="" loading="lazy" draggable="false"></a>`).join("");
+  box.querySelectorAll("a").forEach((a) => {
     const p = a.dataset.photo, owners = WORKS.filter((x) => x.photos.includes(p)), sale = owners.filter((x) => !x.sold);
     const w = sale.find((x) => x.photos[0] === p) || sale[0] || owners[0];
     a.href = sale.length ? "piece.html?p=" + w.slug : "photos/" + p + ".webp";   // the listing while a piece is for sale, otherwise the photograph
@@ -98,7 +132,7 @@ function setHead(selector, tag, set) {
   Object.entries(set).forEach(([k, v]) => el.setAttribute(k, v));
 }
 function drawHead() {
-  const q = new URLSearchParams(location.search), name = location.pathname.split("/").pop().replace("index.html", "");
+  const q = query(), name = page().replace("index.html", "");
   const address = (l) => { const u = new URL(name, SITE); ["p", "c"].forEach((k) => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); if (l) u.searchParams.set("lang", l); return u.href; };
   setHead('link[rel="canonical"]', "link", {rel: "canonical", href: address(["en", "fr", "de"].includes(q.get("lang")) ? q.get("lang") : "")});
   ["en", "fr", "de"].forEach((l) => setHead(`link[hreflang="${l}"]`, "link", {rel: "alternate", hreflang: l, href: address(l)}));
@@ -125,54 +159,30 @@ function draw() {
   root.lang = lang();
   document.title = document.body.dataset["title" + {en: "En", fr: "Fr", de: "De"}[lang()]] || englishTitle;
   drawFrame();
+  if ($("#lineup")) drawEntrance();
   if ($("#grid")) drawWork();
   if ($("#piece")) drawPiece();
   if ($("#gallery")) drawGallery();
   drawHead();
+  document.querySelectorAll("[data-subject]").forEach((a) => { a.href = mail(a.dataset.subject.split("|")[["en", "fr", "de"].indexOf(lang())]); });
   document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`, t("commissionBody")); });
   if ($("#copy")) $("#copy").textContent = t("copy");
   if ($("#shake")) $("#shake").textContent = t($("#shake").dataset.say || "shake");
   drawHolds();
-  watch();
 }
 
-// Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".show > div, .kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts, .folio > h2, .works li";
-const watcher = new IntersectionObserver((entries) => {
-  let n = 0;
-  entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
-    const c = e.target.classList;
-    if (e.isIntersecting) e.target.style.setProperty("--wait", Math.min(n++, 6) * 0.08 + "s");
-    else { e.target.style.setProperty("--wait", "0s"); c.toggle("above", e.boundingClientRect.top < 0); }
-    c.toggle("in", e.isIntersecting);
-  });
-}, {rootMargin: "-5% 0px -5% 0px"});
-function watch() {
-  if (calm.matches) return;
-  document.querySelectorAll(FADES).forEach((el) => { if (!el.classList.contains("fade")) { el.classList.add("fade"); watcher.observe(el); } });
-}
-// Shows what is on screen at once, for when the whole page is already cross-fading.
-function showNow() {
-  root.classList.add("now");
-  document.querySelectorAll(".fade").forEach((el) => {
-    const b = el.getBoundingClientRect();
-    if (b.top < innerHeight && b.bottom > 0) el.classList.add("in");
-  });
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("now")));
-}
 
 // Going from the grid to a piece and back, its photograph travels between the two pages.
 const pieceIn = (url) => new URL(url, location.href).searchParams.get("p");
-const thumb = (slug) => slug && $(`.grid a[href$="p=${CSS.escape(slug)}"] img`);
+const thumb = (slug) => slug && $(`.shelf a[href$="p=${CSS.escape(slug)}"] .body`);
 addEventListener("pageswap", (e) => {
   const img = e.viewTransition && e.activation && e.activation.entry.url && thumb(pieceIn(e.activation.entry.url));
   if (img) img.style.viewTransitionName = "piece";
 });
 addEventListener("pagereveal", async (e) => {
-  document.querySelectorAll(".grid img").forEach((i) => { i.style.viewTransitionName = ""; });
+  document.querySelectorAll(".shelf .body").forEach((i) => { i.style.viewTransitionName = ""; });
   if (!e.viewTransition) return;
-  showNow();
   const from = window.navigation && navigation.activation && navigation.activation.from;
   const img = from && from.url && thumb(pieceIn(from.url));
   if (img) {
@@ -197,7 +207,7 @@ function takeTurns(box, slides, hold, every) {
   hold.addEventListener("click", () => { box.classList.toggle("held"); drawHolds(); });
 }
 function drawHolds() {
-  [["#stage", "#hold"], ["#flyers", "#flyers .hold"]].forEach(([box, hold]) => { if ($(box)) $(hold).textContent = t($(box).classList.contains("held") ? "play" : "pause"); });
+  [["#flyers", "#flyers .hold"]].forEach(([box, hold]) => { if ($(box)) $(hold).textContent = t($(box).classList.contains("held") ? "play" : "pause"); });
 }
 
 // The exhibition announcement (index.html) and dated sentences (about.html) are shown only between their dates, Swiss time.
@@ -209,13 +219,15 @@ function announce() {
 }
 
 document.addEventListener("click", async (e) => {
+  const menu = e.target.closest(".menu");
+  if (menu) { $("#top").classList.toggle("open"); drawFrame(); $(".menu").focus(); }
   const button = e.target.closest("[data-set]");
   if (button) {
     root.dataset.lang = button.dataset.set;
     try { localStorage.setItem("lang", button.dataset.set); } catch (err) {}
     const url = new URL(location.href);
     if (url.searchParams.has("lang")) { url.searchParams.set("lang", button.dataset.set); history.replaceState(null, "", url); }
-    const change = () => { draw(); showNow(); $(`[data-set=${button.dataset.set}]`).focus({preventScroll: true}); };
+    const change = () => { draw(); $(`[data-set=${button.dataset.set}]`).focus({preventScroll: true}); };
     if (document.startViewTransition && !calm.matches) document.startViewTransition(change); else change();
   }
   if (e.target.id === "copy") {
@@ -224,6 +236,5 @@ document.addEventListener("click", async (e) => {
   }
 });
 draw();
-if ($("#stage")) takeTurns($("#stage"), [...$("#stage").children], $("#hold"), 5500);
 announce();
 startGallery();

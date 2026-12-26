@@ -1,9 +1,14 @@
 // Every piece on the site. This is the only file to change when a piece is sold, repriced or added.
 //   price:  in CHF.  was: an earlier, higher price, or null.  sold: true or false.
 //   photos: file names without ".webp"; each needs a large file in photos/ and a small one in photos/small/.
+//   tall:   height of the cut-out picture in centimetres, so that all pots share one scale on the shelves.
+//           "estimated": true means the size was judged from photographs; it is never shown as a measurement.
+//   glaze:  background colour of the piece's own page, taken from its glaze: deep for a pot photographed on black, light for one photographed on white.
 const WORKS = [
 {
   "slug": "cobalt-black-whale-cup-1",
+  "tall": 7.9,
+  "glaze": "#20344b",
   "name": "Cobalt Black Whale Cup",
   "price": 45.0,
   "was": null,
@@ -31,6 +36,8 @@ const WORKS = [
 },
 {
   "slug": "stoneware-and-wood-ash-bucket",
+  "tall": 22.9,
+  "glaze": "#c9ba95",
   "name": "Stoneware and Wood-ash Bucket",
   "price": 100.0,
   "was": null,
@@ -54,6 +61,9 @@ const WORKS = [
 },
 {
   "slug": "organic-form-2",
+  "tall": 18.7,
+  "estimated": true,
+  "glaze": "#ccb994",
   "name": "Organic Form",
   "price": 160.0,
   "was": null,
@@ -77,6 +87,9 @@ const WORKS = [
 },
 {
   "slug": "organic-form",
+  "tall": 26.8,
+  "estimated": true,
+  "glaze": "#d1b890",
   "name": "Organic Form",
   "price": 160.0,
   "was": null,
@@ -101,6 +114,9 @@ const WORKS = [
 },
 {
   "slug": "wood-ash-organic-vessel-2",
+  "tall": 17.3,
+  "estimated": true,
+  "glaze": "#bbbdac",
   "name": "Wood-ash Organic Vessel",
   "price": 775.0,
   "was": null,
@@ -124,6 +140,9 @@ const WORKS = [
 },
 {
   "slug": "wood-ash-organic-vessel-1",
+  "tall": 16.6,
+  "estimated": true,
+  "glaze": "#c2bbab",
   "name": "Wood-ash Organic Vessel",
   "price": 775.0,
   "was": null,
@@ -147,6 +166,9 @@ const WORKS = [
 },
 {
   "slug": "wood-ash-organic-vessel",
+  "tall": 17.8,
+  "estimated": true,
+  "glaze": "#bbbdac",
   "name": "Wood-ash Organic Vessel",
   "price": 775.0,
   "was": null,
@@ -170,6 +192,9 @@ const WORKS = [
 },
 {
   "slug": "dancing-bottle-1",
+  "tall": 25.6,
+  "estimated": true,
+  "glaze": "#a7c0c5",
   "name": "Dancing Bottle",
   "price": 680.0,
   "was": null,
@@ -194,6 +219,9 @@ const WORKS = [
 },
 {
   "slug": "dancing-bottle",
+  "tall": 28.3,
+  "estimated": true,
+  "glaze": "#d0b89a",
   "name": "Dancing Bottle",
   "price": 680.0,
   "was": null,
@@ -217,6 +245,9 @@ const WORKS = [
 },
 {
   "slug": "dancing-jar",
+  "tall": 29.9,
+  "estimated": true,
+  "glaze": "#c1bbab",
   "name": "Dancing Jar",
   "price": 420.0,
   "was": null,
@@ -241,6 +272,8 @@ const WORKS = [
 },
 {
   "slug": "shino-whale-cup-3",
+  "tall": 7.8,
+  "glaze": "#cbb8a9",
   "name": "Shino Whale Cup",
   "price": 25.0,
   "was": null,
@@ -265,6 +298,8 @@ const WORKS = [
 },
 {
   "slug": "shino-whale-cup-2",
+  "tall": 8.0,
+  "glaze": "#cbb8a8",
   "name": "Shino Whale Cup",
   "price": 25.0,
   "was": null,
@@ -289,6 +324,8 @@ const WORKS = [
 },
 {
   "slug": "wood-ash-whale-cup",
+  "tall": 8.0,
+  "glaze": "#cfb896",
   "name": "Wood-ash Whale Cup",
   "price": 45.0,
   "was": null,
@@ -313,6 +350,9 @@ const WORKS = [
 },
 {
   "slug": "large-vessel",
+  "tall": 33.1,
+  "estimated": true,
+  "glaze": "#bfbcab",
   "name": "Large Vessel",
   "price": 1100.0,
   "was": null,
@@ -335,6 +375,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-whale-cup-2",
+  "tall": 9.3,
+  "glaze": "#d0b6ab",
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
@@ -358,6 +400,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-whale-cup",
+  "tall": 10.2,
+  "glaze": "#d8b4a3",
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
@@ -381,6 +425,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-whale-cup-3",
+  "tall": 9.6,
+  "glaze": "#d0b6aa",
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
@@ -404,6 +450,9 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-sake-set",
+  "tall": 11.8,
+  "estimated": true,
+  "glaze": "#d2b88e",
   "name": "Wood-fired Sake Set",
   "price": 675.0,
   "was": null,
@@ -427,6 +476,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-organic-vessel-3",
+  "tall": 20.4,
+  "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
   "price": 1175.0,
   "was": null,
@@ -452,6 +503,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-organic-vessel-2",
+  "tall": 21.9,
+  "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
   "price": 925.0,
   "was": null,
@@ -479,6 +532,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-organic-vessel-4",
+  "tall": 21.6,
+  "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
   "price": 100.0,
   "was": null,
@@ -506,6 +561,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-organic-vessel-1",
+  "tall": 19.9,
+  "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
   "price": 925.0,
   "was": null,
@@ -532,6 +589,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-organic-vessel",
+  "tall": 18.9,
+  "glaze": "#b0badf",
   "name": "Cobalt Black Organic Vessel",
   "price": 925.0,
   "was": null,
@@ -556,6 +615,9 @@ const WORKS = [
 },
 {
   "slug": "geometric-vessel",
+  "tall": 20.6,
+  "estimated": true,
+  "glaze": "#bebcab",
   "name": "Geometric Vessel",
   "price": 775.0,
   "was": null,
@@ -575,6 +637,8 @@ const WORKS = [
 },
 {
   "slug": "shino-vessel-with-organic-handle-accents",
+  "tall": 17.2,
+  "glaze": "#4b2b14",
   "name": "Shino Vessel with Organic Handle Accents",
   "price": 75.0,
   "was": null,
@@ -598,6 +662,8 @@ const WORKS = [
 },
 {
   "slug": "sg20-tall-jar-with-expressive-strokes",
+  "tall": 20.9,
+  "glaze": "#432e1d",
   "name": "Tall SG20 Jar with Expressive Strokes",
   "price": 175.0,
   "was": null,
@@ -622,6 +688,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-vessel",
+  "tall": 25.6,
+  "glaze": "#3a3121",
   "name": "Wood-fired Jar",
   "price": 480.0,
   "was": null,
@@ -645,6 +713,8 @@ const WORKS = [
 },
 {
   "slug": "large-shino-bucket",
+  "tall": 25.2,
+  "glaze": "#492c13",
   "name": "Large Shino Bucket",
   "price": 125.0,
   "was": 205.0,
@@ -669,6 +739,8 @@ const WORKS = [
 },
 {
   "slug": "bulbous-shino-vessel",
+  "tall": 19.0,
+  "glaze": "#4d2917",
   "name": "Bulbous Shino Vessel",
   "price": 175.0,
   "was": 205.0,
@@ -693,6 +765,8 @@ const WORKS = [
 },
 {
   "slug": "large-shino-jar",
+  "tall": 31.1,
+  "glaze": "#4d2917",
   "name": "Large Shino Jar",
   "price": 205.0,
   "was": null,
@@ -714,6 +788,8 @@ const WORKS = [
 },
 {
   "slug": "large-vessel-with-expressive-brush-stroke",
+  "tall": 47.8,
+  "glaze": "#3b3218",
   "name": "Large Vessel with Expressive Brush Stroke",
   "price": 2250.0,
   "was": null,
@@ -739,6 +815,8 @@ const WORKS = [
 },
 {
   "slug": "red-bird-pitcher-with-organic-accent",
+  "tall": 15.3,
+  "glaze": "#402f23",
   "name": "Red Bird Pitcher with Organic Accent",
   "price": 150.0,
   "was": null,
@@ -765,6 +843,8 @@ const WORKS = [
 },
 {
   "slug": "shino-jar",
+  "tall": 16.5,
+  "glaze": "#4b2b14",
   "name": "Shino Jar",
   "price": 175.0,
   "was": null,
@@ -788,6 +868,8 @@ const WORKS = [
 },
 {
   "slug": "shino-and-woodash-bucket",
+  "tall": 23.7,
+  "glaze": "#4e2918",
   "name": "Shino and Wood-ash Bucket",
   "price": 200.0,
   "was": null,
@@ -815,6 +897,8 @@ const WORKS = [
 },
 {
   "slug": "large-shino-and-woodash-vessel-with-expressive-brushstroke",
+  "tall": 25.0,
+  "glaze": "#4b2a19",
   "name": "Large Shino and Wood-ash Vessel with Expressive Brushstroke",
   "price": 325.0,
   "was": null,
@@ -840,6 +924,8 @@ const WORKS = [
 },
 {
   "slug": "small-wood-fired-vessel-2",
+  "tall": 8.7,
+  "glaze": "#3d3029",
   "name": "Small Wood-fired Vessel",
   "price": 155.0,
   "was": null,
@@ -864,6 +950,8 @@ const WORKS = [
 },
 {
   "slug": "small-wood-fired-vessel-1",
+  "tall": 11.9,
+  "glaze": "#422e23",
   "name": "Small Wood-fired Vessel",
   "price": 155.0,
   "was": null,
@@ -888,6 +976,8 @@ const WORKS = [
 },
 {
   "slug": "small-wood-fired-vessel",
+  "tall": 12.3,
+  "glaze": "#3e2f2b",
   "name": "Small Wood-fired Vessel",
   "price": 150.0,
   "was": null,
@@ -913,6 +1003,8 @@ const WORKS = [
 },
 {
   "slug": "small-shino-and-woodash-jar-with-brush-stroke",
+  "tall": 23.0,
+  "glaze": "#4a2b14",
   "name": "Shino and Wood-ash Vessel",
   "price": 175.0,
   "was": null,
@@ -937,6 +1029,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-stoneware-vessel",
+  "tall": 30.1,
+  "glaze": "#393127",
   "name": "Wood-fired Stoneware Vessel",
   "price": 1375.0,
   "was": null,
@@ -963,6 +1057,8 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-porcelain-vessel",
+  "tall": 27.0,
+  "glaze": "#472c1b",
   "name": "Wood-fired Porcelain Vessel",
   "price": 975.0,
   "was": null,
@@ -988,6 +1084,8 @@ const WORKS = [
 },
 {
   "slug": "bulbous-wood-fired-jar",
+  "tall": 19.0,
+  "glaze": "#3c3113",
   "name": "Bulbous Wood-fired Jar",
   "price": 1375.0,
   "was": null,
@@ -1014,6 +1112,8 @@ const WORKS = [
 },
 {
   "slug": "cylindrical-wood-fired-jar",
+  "tall": 15.0,
+  "glaze": "#4c2a16",
   "name": "Cylindrical Wood-fired Jar",
   "price": 645.0,
   "was": null,
@@ -1039,6 +1139,9 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-whale-cup-4",
+  "tall": 8.9,
+  "estimated": true,
+  "glaze": "#cbb8ae",
   "name": "Wood-fired Whale Cup",
   "price": 55.0,
   "was": null,
@@ -1061,6 +1164,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-and-red-bucket",
+  "tall": 21.2,
+  "glaze": "#4e2918",
   "name": "Cobalt Black and Red Bucket",
   "price": 650.0,
   "was": null,
@@ -1086,6 +1191,8 @@ const WORKS = [
 },
 {
   "slug": "cobalt-black-bucket",
+  "tall": 18.9,
+  "glaze": "#2b3247",
   "name": "Cobalt Black Bucket",
   "price": 650.0,
   "was": null,
@@ -1111,6 +1218,8 @@ const WORKS = [
 },
 {
   "slug": "shino-bucket-1",
+  "tall": 22.0,
+  "glaze": "#472c1a",
   "name": "Shino Bucket",
   "price": 125.0,
   "was": null,
@@ -1136,6 +1245,8 @@ const WORKS = [
 },
 {
   "slug": "shino-bucket",
+  "tall": 19.9,
+  "glaze": "#4b2a15",
   "name": "Shino Bucket",
   "price": 125.0,
   "was": null,
@@ -1227,3 +1338,7 @@ const GALLERY = [
   "shino-bucket-1-1",
   "shino-bucket-1"
 ];
+
+// The pots on the first screen of the home page, left to right. The third stands in the middle.
+// Pots photographed on a light background suit this pale wall best.
+const LINEUP = ["geometric-vessel", "cobalt-black-organic-vessel-2", "large-vessel", "dancing-bottle", "wood-ash-organic-vessel-1", "wood-ash-organic-vessel"];

@@ -8,12 +8,16 @@ The website, in English, French and German. There is nothing to install or build
 - **Page texts**: the `.html` files. Each text is written three times, marked `lang="en"`, `lang="fr"` and `lang="de"`.
 - **Menu and buttons**: the top of `site.js`.
 - **Colours and layout**: `style.css`.
+- **Shelves**: every pot stands on the shelves at one common scale. `tall` in `works.js` is the height of its cut-out picture in centimetres; `"estimated": true` marks sizes judged from photographs, which are never shown as measurements. `glaze` is the background colour of the page of that piece. A new piece needs a cut-out in `photos/cutouts/` and `photos/cutouts/large/`; without one its ordinary photograph is shown.
+- **First screen**: `LINEUP` at the end of `works.js` chooses the pots in front of the name.
 
 Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
 
 ## The heap of pots on the home page
 
 `jar.js` runs it (physics: `matter.min.js`, Matter.js, MIT licence). It shows the names in `GALLERY` (end of `works.js`) that also have a cut-out in `photos/cutouts/` and an outline in `cutouts.js`. Removing a name from `GALLERY` removes it from the heap; a new photo needs a cut-out made first.
+
+The soft piece of original background behind each cut-out is a small picture in `photos/cutouts/glow/`, placed by `glows.js`. Its last number is 1 for a pot photographed on black: that pot stands on the dark wall of the Work page.
 
 After changing a `.js` or `.css` file, raise the `?v=` number on its link in the pages if visitors must see it at once.
 
