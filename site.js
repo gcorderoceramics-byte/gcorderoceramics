@@ -31,12 +31,13 @@ function tr(text) {
 const money = (n) => "CHF " + n.toLocaleString("de-CH", {minimumFractionDigits: n % 1 ? 2 : 0});
 const priceOf = (w) => (w.sold ? t("sold") : (w.was ? `<s>${money(w.was)}</s>` : "") + money(w.price));
 
+const ABOUT = ["portfolio.html", "statement.html"];   // these belong to "About" in the menu
 function drawFrame() {
   const here = location.pathname.split("/").pop() || "index.html";
   const links = [["work.html", "work"], ["commissions.html", "commissions"], ["about.html", "about"], ["cv.html", "cv"], ["contact.html", "contact"]];
   $("#top").innerHTML = `<a class="skip" href="#main">${t("skip")}</a>
     <a class="brand" href="index.html"><img src="photos/logo.webp" alt="" width="52" height="52">Gabriel Cordero</a>
-    <nav aria-label="${t("menu")}">${links.map(([href, k]) => `<a href="${href}"${here === href ? ' aria-current="page"' : ""}>${t(k)}</a>`).join("")}</nav>
+    <nav aria-label="${t("menu")}">${links.map(([href, k]) => `<a href="${href}"${here === href ? ' aria-current="page"' : href === "about.html" && ABOUT.includes(here) ? ' aria-current="true"' : ""}>${t(k)}</a>`).join("")}</nav>
     <div class="langs" role="group" aria-label="${t("language")}">${[["en", "English"], ["fr", "Français"], ["de", "Deutsch"]].map(([l, n]) => `<button type="button" data-set="${l}" aria-label="${n}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("")}</div>`;
   $("#foot").innerHTML = `<span>Gabriel Cordero Ceramics</span><a href="mailto:${EMAIL}">${EMAIL}</a>`;
 }
@@ -137,7 +138,7 @@ function draw() {
 
 // Movement: parts of the page fade in as they arrive on screen and out as they leave.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const FADES = ".show > div, .kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts";
+const FADES = ".show > div, .kiln > div, .section > h2, .page-head > *, .previous > h2, .grid li, .split > *, .pair img, .cv h2, .cv li, .offers > section, .steps li, .notes > section, .photos a:not(:first-child), .facts, .folio > h2, .works li";
 const watcher = new IntersectionObserver((entries) => {
   let n = 0;
   entries.sort((a, b) => a.boundingClientRect.left - b.boundingClientRect.left).forEach((e) => {
@@ -199,13 +200,12 @@ function drawHolds() {
   [["#stage", "#hold"], ["#flyers", "#flyers .hold"]].forEach(([box, hold]) => { if ($(box)) $(hold).textContent = t($(box).classList.contains("held") ? "play" : "pause"); });
 }
 
-// The exhibition announcement is shown only while the exhibition is open (dates in index.html, Swiss time).
+// The exhibition announcement (index.html) and dated sentences (about.html) are shown only between their dates, Swiss time.
 function announce() {
-  const show = $("#show");
-  if (!show) return;
   const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
-  show.hidden = today < show.dataset.from || today > show.dataset.until;
-  if (!show.hidden) takeTurns($("#flyers"), [...$("#flyers").querySelectorAll("a")], $("#flyers .hold"), 6000);
+  document.querySelectorAll("[data-from], [data-until]").forEach((el) => { el.hidden = today < (el.dataset.from || "") || today > (el.dataset.until || "9999"); });
+  const show = $("#show");
+  if (show && !show.hidden) takeTurns($("#flyers"), [...$("#flyers").querySelectorAll("a")], $("#flyers .hold"), 6000);
 }
 
 document.addEventListener("click", async (e) => {

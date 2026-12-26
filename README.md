@@ -20,3 +20,5 @@ After changing a `.js` or `.css` file, raise the `?v=` number on its link in the
 The Work page uses square pictures from `photos/thumbs/`, framed around the whole pot. A new piece without one falls back to `photos/small/`. `sitemap.xml` lists every page for Google; add or remove a piece's lines there when pieces come and go.
 
 The exhibition announcement is the `show` section in `index.html`. It appears and disappears by itself according to `data-from` and `data-until`; for the next exhibition, change the dates, the text and the two flyers.
+
+The three "About" pages are `about.html` (biography), `portfolio.html` and `statement.html`. Portfolio pictures are in `photos/portfolio/` (large) and `photos/portfolio/small/`; in the page, `--r` is each picture's width divided by its height. To add a work, copy an `<li>` block. In the biography, `data-until` and `data-from` switch a sentence on a date.

@@ -138,6 +138,28 @@ html[data-lang=de] body [lang]:not([lang=de]){display:none}
 .facts li{padding:.15rem 0}
 .back{display:inline-block;padding:.5rem var(--gutter)}
 
+/* The three About pages */
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem;padding:.75rem var(--gutter) 0}
+.tabs a{text-decoration:none;padding:.45rem 0}
+.tabs a:hover{text-decoration:underline}
+.tabs a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--celadon)}
+
+/* Portfolio: photographs keep their shape and share a height, so each row fills the width.
+   --r is width divided by height, of one photograph or of all the photographs of a work together. */
+.folio{padding:clamp(2rem,4vw,3.5rem) var(--gutter) clamp(3rem,6vw,5rem)}
+.folio.slip{background:var(--slip)}
+.folio>h2{margin-bottom:2rem}
+.folio>h3{font-size:1.35rem;margin:2.5rem 0 1rem}
+.folio>h2+h3{margin-top:0}
+.works{--tall:19rem;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2.75rem 1.5rem}
+.works li{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--tall));max-width:calc(var(--r)*var(--tall)*1.45)}
+.works.bare{gap:1rem}
+.views{display:flex;gap:.5rem}
+.views a{flex:calc(var(--r)*100) 1 0;min-width:0}
+.views img{width:100%}
+.works li h3{margin:.9rem 0 .3rem}
+.works li p{margin:0;color:var(--clay)}
+
 /* Text pages */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(1.5rem,5vw,5rem);padding:clamp(1.5rem,4vw,3rem) var(--gutter) clamp(3rem,6vw,5rem);align-items:start}
 .split h1,.split h2{margin-bottom:1.75rem}
@@ -170,6 +192,7 @@ footer{padding:2.25rem var(--gutter);display:flex;flex-wrap:wrap;gap:.5rem 2.5re
 @media(max-width:860px){
   .top nav{order:3;width:100%}
   .piece,.split{grid-template-columns:1fr}
+  .works{--tall:13rem}
   .facts{position:static}
   .cv section{grid-template-columns:1fr;gap:1rem}
 }
