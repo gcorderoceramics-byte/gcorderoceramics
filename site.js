@@ -5,17 +5,17 @@ const UI = {
        skip: "Skip to content", work: "Work", commissions: "Commissions", about: "About", cv: "Exhibitions and CV", contact: "Contact", language: "Language", menu: "Main menu",
        all: "All", none: "No pieces from this group are for sale at the moment.", sold: "Sold", ask: "Ask about this piece", similar: "Commission a piece", back: "Back to all work", missing: "This piece is no longer on the site.", photo: "photograph",
        news: "News from the studio", newsText: "New pieces, firings and exhibitions, sent to you by email. You can leave the list at any time.", yourEmail: "Your email address", join: "Sign up", joinHow: "Buttondown, the service that sends my emails, opens in a new tab. You then receive an email to confirm.",
-       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", commissionSubject: "Commission", commissionBody: "Hello Gabriel,\n\nMy idea:\n\nRough size:\n\nDate, if there is one:\n\nBudget, if I have one in mind:\n\nMeeting in person or by video:\n"},
+       dims: "Dimensions", subject: "About: ", body: "Hello Gabriel,\n\nI am interested in this piece:\n", copy: "Copy the address", copied: "Address copied", pause: "Pause", play: "Play", shake: "Move the pots with your phone", noshake: "Your phone is not sharing its movement. Close the browser completely, open this page again, tap here and choose Allow.", formTitle: "Message form", formHow: "The form is kept by Tally, which passes your message on to me."},
   fr: {portfolio: "Portfolio", open: "Menu", close: "Fermer", buy: "Comment acheter", buying: "Écrivez-moi au sujet de la pièce et nous conviendrons ensemble de la livraison par e-mail. Je vous envoie ensuite un lien sécurisé pour payer par carte ou avec TWINT. J’expédie dans le monde entier ; les frais d’envoi s’ajoutent au prix.", more: "Autres pièces", place: "Basé à La Chaux-de-Fonds, actif en Suisse romande et à New York",
        skip: "Aller au contenu", work: "Pièces", commissions: "Commandes", about: "À propos", cv: "Expositions et CV", contact: "Contact", language: "Langue", menu: "Menu principal",
        all: "Toutes", none: "Aucune pièce de ce groupe n’est en vente pour le moment.", sold: "Vendu", ask: "Se renseigner sur cette pièce", similar: "Commander une pièce", back: "Retour aux pièces", missing: "Cette pièce n’est plus sur le site.", photo: "photographie",
        news: "Des nouvelles de l’atelier", newsText: "Nouvelles pièces, cuissons et expositions, envoyées par e-mail. Vous pouvez quitter la liste à tout moment.", yourEmail: "Votre adresse e-mail", join: "S’inscrire", joinHow: "Buttondown, le service qui envoie mes e-mails, s’ouvre dans un nouvel onglet. Vous recevrez ensuite un e-mail à confirmer.",
-       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", commissionSubject: "Commande", commissionBody: "Bonjour Gabriel,\n\nMon idée :\n\nTaille approximative :\n\nDate souhaitée, le cas échéant :\n\nBudget éventuel :\n\nEntretien en personne ou en visioconférence :\n"},
+       dims: "Dimensions", subject: "À propos de : ", body: "Bonjour Gabriel,\n\nCette pièce m’intéresse :\n", copy: "Copier l’adresse", copied: "Adresse copiée", pause: "Pause", play: "Lecture", shake: "Bouger les pièces avec le téléphone", noshake: "Votre téléphone ne transmet pas ses mouvements. Fermez complètement le navigateur, rouvrez cette page, touchez ici et choisissez Autoriser.", formTitle: "Formulaire de message", formHow: "Le formulaire est géré par Tally, qui me transmet votre message."},
   de: {portfolio: "Portfolio", open: "Menü", close: "Zu", buy: "So kaufen Sie", buying: "Schreiben Sie mir zu diesem Stück; die Lieferung vereinbaren wir gemeinsam per E-Mail. Danach sende ich Ihnen einen sicheren Link, über den Sie mit Karte oder TWINT bezahlen. Ich versende weltweit, die Versandkosten kommen zum Preis hinzu.", more: "Weitere Stücke", place: "Zuhause in La Chaux-de-Fonds, tätig in der Westschweiz und in New York",
        skip: "Zum Inhalt", work: "Arbeiten", commissions: "Aufträge", about: "Zur Person", cv: "Ausstellungen und CV", contact: "Kontakt", language: "Sprache", menu: "Hauptmenü",
        all: "Alle", none: "Aus dieser Gruppe steht zurzeit kein Stück zum Verkauf.", sold: "Verkauft", ask: "Zu diesem Stück anfragen", similar: "Ein Stück in Auftrag geben", back: "Zurück zu allen Arbeiten", missing: "Dieses Stück ist nicht mehr auf der Website.", photo: "Fotografie",
        news: "Neues aus dem Atelier", newsText: "Neue Stücke, Brände und Ausstellungen, per E-Mail an Sie. Sie können sich jederzeit abmelden.", yourEmail: "Ihre E-Mail-Adresse", join: "Anmelden", joinHow: "Buttondown, der Dienst, der meine E-Mails versendet, öffnet sich in einem neuen Tab. Danach erhalten Sie eine E-Mail zur Bestätigung.",
-       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", commissionSubject: "Auftrag", commissionBody: "Guten Tag Gabriel\n\nMeine Idee:\n\nUngefähre Grösse:\n\nWunschtermin, falls vorhanden:\n\nBudget, falls bekannt:\n\nGespräch persönlich oder per Video:\n"},
+       dims: "Masse", subject: "Anfrage: ", body: "Guten Tag Gabriel\n\nIch interessiere mich für dieses Stück:\n", copy: "Adresse kopieren", copied: "Adresse kopiert", pause: "Pause", play: "Abspielen", shake: "Töpfe mit dem Handy bewegen", noshake: "Ihr Handy gibt seine Bewegung nicht weiter. Schliessen Sie den Browser ganz, öffnen Sie diese Seite erneut, tippen Sie hier und wählen Sie Erlauben.", formTitle: "Nachrichtenformular", formHow: "Das Formular läuft über Tally, das Ihre Nachricht an mich weiterleitet."},
 };
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -166,6 +166,31 @@ function drawHead() {
     offers: w.sold ? undefined : {"@type": "Offer", url: address(""), priceCurrency: "CHF", price: w.price, availability: "https://schema.org/InStock"}});
 }
 
+// The message forms, one for each language. They are made and kept in Tally; KINDS are the answers exactly as written there.
+const FORMS = {commission: {en: "YjdEjJ", fr: "DqerqZ", de: "laRoav"}, contact: {en: "RWLXWj", fr: "o9Or9x", de: "Ge0Nek"}};
+const KINDS = {en: ["Functional", "Sculptural"], fr: ["Utilitaire", "Sculpturale"], de: ["Funktional", "Skulptural"]};
+let kind = null;
+function drawForm() {
+  const box = $("[data-form]");
+  if (!box) return;
+  const about = kind === null ? "" : "&kind=" + encodeURIComponent(KINDS[lang()][kind]);
+  box.classList.remove("sent");
+  // A new frame each time, so that the browser's Back button still leaves the page.
+  box.innerHTML = `<iframe src="https://tally.so/embed/${FORMS[box.dataset.form][lang()]}?alignLeft=1&hideTitle=1&transparentBackground=1${about}" title="${t("formTitle")}"></iframe><p class="how">${t("formHow")}</p>`;
+}
+document.querySelectorAll("[data-kind]").forEach((a) => a.addEventListener("click", () => {
+  if (kind === a.dataset.kind) return;   // the same button again keeps what is already written
+  kind = a.dataset.kind;
+  drawForm();
+}));
+// Once the message is sent, only the short thank-you is left in the frame.
+addEventListener("message", (e) => {
+  const frame = $("[data-form] iframe");
+  if (!frame || e.origin !== "https://tally.so" || e.source !== frame.contentWindow || !String(e.data).includes("Tally.FormSubmitted")) return;
+  frame.parentElement.classList.add("sent");
+  frame.scrollIntoView({block: "center"});
+});
+
 const englishTitle = document.title;
 function draw() {
   root.lang = lang();
@@ -176,8 +201,7 @@ function draw() {
   if ($("#piece")) drawPiece();
   if ($("#gallery")) drawGallery();
   drawHead();
-  document.querySelectorAll("[data-subject]").forEach((a) => { a.href = mail(a.dataset.subject.split("|")[["en", "fr", "de"].indexOf(lang())]); });
-  document.querySelectorAll("[data-commission]").forEach((a) => { a.href = mail(`${t("commissionSubject")}: ${a.dataset.commission.split("|")[["en", "fr", "de"].indexOf(lang())]}`, t("commissionBody")); });
+  drawForm();
   if ($("#copy")) $("#copy").textContent = t("copy");
   if ($("#shake")) $("#shake").textContent = t($("#shake").dataset.say || "shake");
   drawHolds();

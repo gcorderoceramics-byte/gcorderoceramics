@@ -29,4 +29,6 @@ The three "About" pages are `about.html` (biography), `portfolio.html` and `stat
 
 **Sign-up form**: at the foot of every page, in `site.js` (`join`). It sends the address to Buttondown (`NEWSLETTER`), which asks the visitor to confirm by email and keeps the list; nothing is stored on the site. Never put the email list itself in this repository, which is public.
 
+**Message forms**: on Commissions and Contact. The questions are edited in Tally (the forms named "Ceramics: …", one for each language) and go live there with Publish. The site only shows them: `FORMS` in `site.js` holds their addresses. `KINDS` must match the first two answers of the commission forms word for word, or the buttons no longer choose them.
+
 **Security rule**: the `Content-Security-Policy` line at the top of every page lets browsers run and load only this site's own files. A video, map or script from another site needs its address added there first.
