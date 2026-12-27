@@ -27,10 +27,10 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 
 /* Links are underlined with a straight line, drawn from left to right. */
-.top nav a,.langs button,.filters a,.tabs a,.hands a,.kiln a,.email,.back,footer a{position:relative;display:inline-block;text-decoration:none}
-.top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.hands a::after,.kiln a::after,.email::after,.back::after,footer a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;clip-path:inset(0 100% 0 0)}
+.top nav a,.langs button,.filters a,.tabs a,.reasons a,.hands a,.kiln a,.email,.back,footer a{position:relative;display:inline-block;text-decoration:none}
+.top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.reasons a::after,.hands a::after,.kiln a::after,.email::after,.back::after,footer a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;clip-path:inset(0 100% 0 0)}
 .hands a::after,.kiln a::after,.email::after,.back::after,footer .big::after{bottom:-.12em;height:1px;clip-path:none}
-a[aria-current]::after,.langs button[aria-pressed=true]::after,.top nav a:hover::after,.filters a:hover::after,.tabs a:hover::after,footer a:hover::after{clip-path:inset(0)!important}
+a[aria-current]::after,.langs button[aria-pressed=true]::after,.top nav a:hover::after,.filters a:hover::after,.tabs a:hover::after,.reasons a:hover::after,footer a:hover::after{clip-path:inset(0)!important}
 
 /* No wall ends in a line: each lays a fading edge over the one before it. */
 .melt{position:relative;background:var(--c)}
@@ -250,22 +250,13 @@ body.glazed .top.open:not(.along){background:var(--glaze)}
 .notes h2{font-size:1.6rem;margin-bottom:.9rem}
 
 /* Contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
 .contact>div{padding:clamp(1.5rem,4vw,3.5rem) var(--gutter) clamp(2.5rem,5vw,4.5rem)}
-.side{padding:clamp(1.5rem,4vw,3.5rem) var(--gutter) 3rem 0}
-.side img{width:100%;margin-bottom:2rem;aspect-ratio:1.05;object-fit:cover;object-position:48% 30%;border-radius:var(--round)}
-.contact .direct,.idea .direct{margin:0}
-.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5rem clamp(1.5rem,5vw,5rem);padding:0 var(--gutter) clamp(3rem,6vw,5.5rem);scroll-margin-top:7rem}
-.idea h2{margin-bottom:1.2rem}
-.idea p{font-size:1.2rem}
-/* Tally cannot tell the page how tall its form is, so there is room for the longest one with its reminders. */
-.form iframe{display:block;border:0;width:calc(100% + 16px);margin:0 -8px;height:var(--room)}
-.form[data-form=commission]{--room:90rem}
-.form[data-form=contact]{--room:56rem}
-.form[data-form].sent{--room:20rem!important}
-.form .how{font-size:1rem;margin:0}
+.contact>img{width:calc(100% - var(--gutter));aspect-ratio:1.05;object-fit:cover;object-position:48% 30%;border-radius:var(--round)}
 .contact h1{margin-bottom:1.5rem}
 .contact p{font-size:1.2rem}
+.reasons{list-style:none;margin:2rem 0;padding:0;display:grid}
+.reasons a{padding:.55rem 0;font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.2;letter-spacing:-.015em}
 .email{font-size:clamp(1.15rem,2vw,1.6rem);display:inline-block;margin:.5rem 0 1.25rem;overflow-wrap:anywhere}
 
 @media(max-width:860px){
@@ -283,12 +274,7 @@ body.glazed .top.open:not(.along){background:var(--glaze)}
   .cv section{grid-template-columns:1fr;gap:1rem}
   .plinth .pot .body{max-height:58vh}
   .plinth .facts{padding-top:5rem}
-  .side{display:contents}
-  .side img{order:-1;width:calc(100% - 2*var(--gutter));margin:0 auto;aspect-ratio:1.2}
-  .side>div{padding:0 var(--gutter) 4rem}
-  .idea{grid-template-columns:1fr}
-  .form[data-form=commission]{--room:95rem}
-  .form[data-form=contact]{--room:58rem}
+  .contact>img{order:-1;width:calc(100% - 2*var(--gutter));margin-inline:auto;aspect-ratio:1.2}
 }
 @media(max-width:640px){
   :root{--cm:5.2px}
@@ -331,7 +317,7 @@ body.glazed .top.open:not(.along){background:var(--glaze)}
 .pot{transform-origin:50% 100%}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.shelf a:hover .pot,.lineup a:hover .pot{animation:rock 1.5s cubic-bezier(.35,0,.4,1)}}
 @media(prefers-reduced-motion:no-preference){
-  .top nav a::after,.langs button::after,.filters a::after,.tabs a::after,footer a::after{transition:clip-path .45s cubic-bezier(.3,.7,.2,1)}
+  .top nav a::after,.langs button::after,.filters a::after,.tabs a::after,.reasons a::after,footer a::after{transition:clip-path .45s cubic-bezier(.3,.7,.2,1)}
   .top{transition:translate .5s cubic-bezier(.3,.7,.2,1)}
   .top::before{transition:opacity .4s}
   .button,.menu,.hold{transition:border-radius .5s ease,background-color .3s}
