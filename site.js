@@ -75,8 +75,8 @@ const walls = (list, h, eager) => [false, true].map((dark) => {
 }).join("");
 
 function drawEntrance() {
-  const list = LINEUP.map((slug) => WORKS.find((w) => w.slug === slug)).filter(Boolean);
-  const one = (w, extra) => `<a class="${extra ? "extra" : ""}" href="piece.html?p=${w.slug}">${pot(w, "large/", w.name)}</a>`;
+  const list = LINEUP.map((x) => x.href ? x : WORKS.find((w) => w.slug === x)).filter(Boolean);
+  const one = (w, extra) => `<a class="${extra ? "extra" : ""}" href="${w.href || "piece.html?p=" + w.slug}">${pot(w, "large/", w.name)}</a>`;
   $("#lineup").innerHTML = `<div>${list.slice(0, 2).map((w, i) => one(w, !i)).join("")}</div>${one(list[2])}<div>${list.slice(3).map((w, i) => one(w, i > 0)).join("")}</div>`;
 }
 

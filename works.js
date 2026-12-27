@@ -1341,4 +1341,5 @@ const GALLERY = [
 
 // The pots on the first screen of the home page, left to right. The third stands in the middle.
 // Pots photographed on a light background suit this pale wall best.
-const LINEUP = ["geometric-vessel", "cobalt-black-organic-vessel-2", "large-vessel", "dancing-bottle", "wood-ash-organic-vessel-1", "wood-ash-organic-vessel"];
+// A pot that is only in the portfolio is written out in full, with the page it opens.
+const LINEUP = ["geometric-vessel", {"name": "Organic Vessel 2", "tall": 22, "photos": ["organic-vessel-2-1"], "href": "portfolio.html#organic-vessel-2"}, "large-vessel", "dancing-bottle", "wood-ash-organic-vessel-1", "wood-ash-organic-vessel"];

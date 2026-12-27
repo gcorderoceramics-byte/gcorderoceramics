@@ -1,6 +1,7 @@
 // Where the soft piece of original background in photos/cutouts/glow/ lies behind each cut-out:
 // left, top, width and height in percent of the cut-out, then 1 if that background is dark. Made once, by script.
 const GLOWS = {
+  "organic-vessel-2-1": [-48.5, -36.0, 197.0, 171.9, 0],
   "cobalt-black-whale-cup-1-1": [-32.8, -43.7, 165.5, 186.9, 1],
   "stoneware-and-wood-ash-bucket-1": [-41.1, -37.7, 182.3, 175.2, 0],
   "cylindrical-wood-fired-jar-1": [-45.9, -34.3, 191.8, 168.7, 1],
