@@ -900,9 +900,9 @@ const WORKS = [
   "tall": 25.0,
   "glaze": "#4b2a19",
   "name": "Large Shino and Wood-ash Vessel with Expressive Brushstroke",
-  "price": 325.0,
+  "price": 750.0,
   "was": null,
-  "sold": true,
+  "sold": false,
   "categories": [
     "large-vessels",
     "gas-fired-pieces"
