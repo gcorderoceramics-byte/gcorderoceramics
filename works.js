@@ -205,7 +205,7 @@ const WORKS = [
     "gas-fired-pieces"
   ],
   "details": [
-    "Dancing Bottle is a stoneware jar that is unglazed on the outside, lined with a wood-ash glaze inside.",
+    "Dancing Bottle is a stoneware jar that is unglazed on the outside, lined with an SG20 and wood-ash glaze inside.",
     "Firing: Cone 10 Gas reduction",
     "2025"
   ],
@@ -232,7 +232,7 @@ const WORKS = [
     "gas-fired-pieces"
   ],
   "details": [
-    "Dancing Bottle is a stoneware jar that is unglazed on the outside, lined with a wood-ash glaze inside.",
+    "Dancing Bottle is a stoneware jar that is unglazed on the outside, lined with an SG20 and wood-ash glaze inside.",
     "Firing: Cone 10 Gas reduction",
     "2025"
   ],
@@ -258,7 +258,7 @@ const WORKS = [
     "gas-fired-pieces"
   ],
   "details": [
-    "Dancing Jar is a stoneware jar that is unglazed on the outside, and lined with a wood-ash glaze on the inside.",
+    "Dancing Jar is a stoneware jar that is unglazed on the outside, and lined with an SG20 and wood-ash glaze on the inside.",
     "Firing: Cone 10 Gas reduction",
     "2025"
   ],
@@ -1029,7 +1029,7 @@ const WORKS = [
 },
 {
   "slug": "wood-fired-stoneware-vessel",
-  "tall": 30.1,
+  "tall": 25.5,
   "glaze": "#393127",
   "name": "Wood-fired Stoneware Vessel",
   "price": 950.0,
@@ -1040,9 +1040,9 @@ const WORKS = [
     "large-vessels"
   ],
   "details": [
-    "Porcelain in Natural Ash Glaze",
+    "Stoneware Vessel in Natural Ash Glaze",
     "Firing: Wood-fire Anagama Reduction cone 10/11",
-    "Dimensions: 27cm x 25.5cm",
+    "Dimensions: 22cm x 25.5cm",
     "2022",
     "\"Stoneware Jar in Natural Ash Glaze\" is non-toxic and not water-tight"
   ],
@@ -1070,9 +1070,9 @@ const WORKS = [
   "details": [
     "Porcelain in Natural Ash Glaze",
     "Firing: Wood-fire Anagama Reduction cone 10/11",
-    "Dimensions: 27cm x 25.5cm",
+    "Dimensions: 25.5cm x 27cm",
     "2022",
-    "\"Stoneware Jar in Natural Ash Glaze\" is a food safe, water-tight vessel. Hand-wash only and not recommended for cooking."
+    "\"Wood-fired Porcelain Vessel\" is a food safe, water-tight vessel. Hand-wash only and not recommended for cooking."
   ],
   "photos": [
     "wood-fired-porcelain-vessel-1",
@@ -1084,7 +1084,7 @@ const WORKS = [
 },
 {
   "slug": "bulbous-wood-fired-jar",
-  "tall": 19.0,
+  "tall": 17.7,
   "glaze": "#3c3113",
   "name": "Bulbous Wood-fired Jar",
   "price": 850.0,
@@ -1097,7 +1097,7 @@ const WORKS = [
   "details": [
     "Stoneware Jar in Natural Ash Glaze",
     "Firing: Wood-fire Anagama Reduction cone 10/11",
-    "Dimensions: 23cm x 16.6cm",
+    "Dimensions: 19cm x 16cm - 4 L",
     "2024",
     "\"Stoneware Jar in Natural Ash Glaze\" is a food safe, water-tight vessel. Hand-wash only and not recommended for cooking."
   ],
