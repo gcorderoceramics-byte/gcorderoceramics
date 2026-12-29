@@ -20,7 +20,7 @@ const WORKS = [
   "details": [
     "Stoneware form in Cobalt-Black Glaze",
     "Firing: Cone 10 Gas Reduction",
-    "Dimensions: 12.5cm x 6.5cm x 8",
+    "Dimensions: 12.5cm x 6.5cm x 8cm",
     "2025",
     "Food safe, dishwasher safe, microwave safe, and water-tight vessel."
   ],
@@ -335,7 +335,7 @@ const WORKS = [
     "gas-fired-pieces"
   ],
   "details": [
-    "Stoneware form in Shino Glaze",
+    "Stoneware form in Wood-ash Glaze",
     "Firing: Cone 10 Gas Reduction",
     "Dimensions: 12cm x 7cm x 8cm",
     "2025",
@@ -1147,7 +1147,7 @@ const WORKS = [
   "was": null,
   "sold": true,
   "categories": [
-    "gas-fired-pieces",
+    "anagama-wood-fired-pieces",
     "drinking-wares"
   ],
   "details": [
