@@ -6,12 +6,21 @@ The website, in English, French and German. There is nothing to install or build
 - **Photographs**: `photos/` (large, about 1500 px) and `photos/small/` (about 720 px), as `.webp`, with the same file name in both.
 - **French and German for pieces and categories**: `translations.js`. Names of pieces stay in English in every language. A text with no translation is shown in English.
 - **Page texts**: the `.html` files. Each text is written three times, marked `lang="en"`, `lang="fr"` and `lang="de"`.
-- **Menu and buttons**: the top of `site.js`.
+- **Menu, buttons and footer**: `words.js`.
 - **Colours and layout**: `style.css`.
 - **Shelves**: every pot stands on the shelves at one common scale. `tall` in `works.js` is the height of its cut-out picture in centimetres; `"estimated": true` marks sizes judged from photographs, which are never shown as measurements. `glaze` is the background colour of the page of that piece. A new piece needs a cut-out in `photos/cutouts/` and `photos/cutouts/large/`; without one its ordinary photograph is shown.
 - **First screen**: `LINEUP` at the end of `works.js` chooses the pots in front of the name.
 
 Add `?lang=fr` or `?lang=de` to any address to link straight to that language.
+
+## The editing page
+
+`admin/` (https://gcorderoceramics.ch/admin/) changes all of the above without touching code. Tapping a text or photo in the preview opens it in three languages; Publish sends every change to `main` as one commit, "Website edit: …".
+
+- **The lock**: this repository is public and holds no password. Publishing needs a fine-grained GitHub key (this repository only, Contents: read and write) made by the owner. Each device keeps it encrypted with the owner's password (`core.js`, `vault`). If a device is lost, delete the key at github.com/settings/personal-access-tokens.
+- **The draft** stays on the device until it is published. `sw.js` shows it at `admin/preview/`, for that browser only.
+- **Keep for the editor**: `<main id="main">` in every page, the three `lang` versions side by side, and plain data (no code) in `words.js`, `works.js` and `translations.js`.
+- `admin/vendor/` is the WebP encoder from @jsquash/webp 2.1.0 (Apache 2.0), used where the browser cannot write WebP, as in Safari.
 
 ## The heap of pots on the home page
 

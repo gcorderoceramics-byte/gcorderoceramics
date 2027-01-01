@@ -328,3 +328,9 @@ body.glazed .top.open:not(.along){background:var(--glaze)}
   .flyers{grid-template-columns:1fr 1fr;gap:1rem;width:100%}
   .flyers a,.flyers a.on{grid-area:auto;opacity:1;visibility:visible}
 }
+
+/* Sections added from the editing page (admin/) */
+.added{padding:clamp(1.5rem,4vw,3.5rem) var(--gutter)}
+.added h2{margin-bottom:1.2rem}
+.added figure{margin:0}
+.added figure img{border-radius:var(--round);max-height:90vh;width:auto}
