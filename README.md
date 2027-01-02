@@ -38,4 +38,6 @@ The three "About" pages are `about.html` (biography), `portfolio.html` and `stat
 
 **Sign-up form**: at the foot of every page, in `site.js` (`join`). It sends the address to Buttondown (`NEWSLETTER`), which asks the visitor to confirm by email and keeps the list; nothing is stored on the site. Never put the email list itself in this repository, which is public.
 
-**Security rule**: the `Content-Security-Policy` line at the top of every page lets browsers run and load only this site's own files. A video, map or script from another site needs its address added there first.
+**Google AdSense**: the ad code is the last thing in the `<head>` of every page. New pages made in the editor copy it from `contact.html`. Never add it to `admin/`: that page handles the GitHub key. `admin/core.js` (`withoutAds`) also removes it from the editor's preview.
+
+**Security rule**: the `Content-Security-Policy` line at the top of every page lets browsers load scripts, pictures and frames from any `https` address, because Google's ads come from addresses that change and Google supports no fixed list. If the ads are ever removed, set it back to this site's own files only. `admin/index.html` keeps its own strict line.

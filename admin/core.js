@@ -128,6 +128,8 @@ const base = new URL("preview/", import.meta.url).href;
 export const previewAddress = (p) => base + p;
 const typeOf = (p) => ({html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", xml: "text/xml", webp: "image/webp"}[p.split(".").pop()] || "application/octet-stream");
 const shown = new Map();
+// Google's ad code stays out of the preview: there it would run beside the unlocked editor and its key.
+const withoutAds = (html) => html.replace(/<script\b[^>]*\bpagead2\.googlesyndication\.com[^>]*>\s*<\/script>\n?/g, "");
 export async function startPreview() {
   if (!navigator.serviceWorker) throw new Error("This browser cannot show the preview. Leave private browsing, or use a current Safari or Chrome.");
   const reg = await navigator.serviceWorker.register(new URL("sw.js", import.meta.url), {scope: base});
@@ -144,7 +146,7 @@ async function fill(fresh, stamp = (p, t) => t) {
   for (const [p, d] of draft) wanted.set(p, d.gone ? null : d.text !== undefined ? d.text : d.bytes);
   await Promise.all([...new Set([...wanted.keys(), ...shown.keys()])].map(async (p) => {
     let v = wanted.get(p);
-    if (typeof v === "string" && p.endsWith(".html")) v = stamp(p, v);
+    if (typeof v === "string" && p.endsWith(".html")) v = withoutAds(stamp(p, v));
     if (wanted.has(p) && shown.has(p) && shown.get(p) === v) return;
     shown.set(p, v);
     if (!wanted.has(p)) { shown.delete(p); return cache.delete(base + p); }
